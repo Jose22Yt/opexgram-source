@@ -11,6 +11,13 @@ on:
           - afatDebug
           - afatRelease
           - afatStandalone
+      abi:
+        description: 'Arquitectura (arm64-v8a = compilación rápida ~10 min; all = APK universal)'
+        type: choice
+        default: 'arm64-v8a'
+        options:
+          - arm64-v8a
+          - all
 
 permissions:
   contents: read
@@ -61,6 +68,7 @@ jobs:
           TASK="assemble${VARIANT^}"
           echo "Running ./gradlew :TMessagesProj_App:${TASK}"
           ./gradlew ":TMessagesProj_App:${TASK}" \
+            -POPEXGRAM_ABI="${{ github.event.inputs.abi || 'arm64-v8a' }}" \
             -PRELEASE_STORE_PASSWORD="$RELEASE_STORE_PASSWORD" \
             -PRELEASE_KEY_ALIAS="$RELEASE_KEY_ALIAS" \
             -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \
