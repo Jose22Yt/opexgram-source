@@ -1,0 +1,62 @@
+name: Sync with DrKLO/Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_pr:
+        description: 'Crear Pull Request automático hacia main con los cambios de Telegram oficial'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout opexgram-source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch DrKLO/Telegram upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/DrKLO/Telegram.git
+          git fetch upstream master
+
+          # Mantener una rama espejo actualizada con Telegram oficial
+          git push origin upstream/master:refs/heads/upstream-telegram --force
+
+          BEHIND=$(git rev-list --count HEAD..upstream/master)
+          echo "Commits nuevos en DrKLO/Telegram: $BEHIND"
+          echo "behind=$BEHIND" >> "$GITHUB_OUTPUT"
+        id: check
+
+      - name: Create Sync Branch & Pull Request
+        if: steps.check.outputs.behind != '0' && github.event.inputs.create_pr != 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SYNC_BRANCH="sync/telegram-$(date +%Y%m%d)"
+          git checkout -b "$SYNC_BRANCH"
+
+          if git merge --no-edit upstream/master; then
+            echo "Merge limpio con DrKLO/Telegram!"
+            git push -u origin "$SYNC_BRANCH" --force
+            gh pr create \
+              --base main \
+              --head "$SYNC_BRANCH" \
+              --title "Sync with DrKLO/Telegram ($(date +%Y-%m-%d))" \
+              --body "Sincronización automática con \`DrKLO/Telegram\` (\`master\`). Se detectaron **${{ steps.check.outputs.behind }}** commits nuevos." \
+              || true
+          else
+            echo "::warning::Hay conflictos entre tus cambios de OpexGram y DrKLO/Telegram. Resuélvelos localmente con: git fetch origin && git merge origin/upstream-telegram"
+            git merge --abort
+            exit 1
+          fi
