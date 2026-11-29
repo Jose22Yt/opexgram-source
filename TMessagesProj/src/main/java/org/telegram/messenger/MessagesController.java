@@ -24086,6 +24086,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean storiesEnabled() {
+        com.opexgram.OpexgramConfig.ensureLoaded();
+        if (com.opexgram.OpexgramConfig.hideStories) {
+            return false;
+        }
         switch (storiesPosting) {
             case "premium":
                 return getUserConfig().isPremium();

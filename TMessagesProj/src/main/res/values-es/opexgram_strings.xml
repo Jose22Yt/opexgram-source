@@ -5,6 +5,10 @@
     <string name="OpexgramAppearanceHeader">Apariencia y Material You</string>
     <string name="OpexgramMonetTheme">Tema dinámico Monet</string>
     <string name="OpexgramMonetThemeInfo">Adapta los colores de la interfaz a tu fondo de pantalla</string>
+    <string name="OpexgramMonetApplyDark">Aplicar tema Monet Oscuro</string>
+    <string name="OpexgramMonetApplyLight">Aplicar tema Monet Claro</string>
+    <string name="OpexgramMonetApplyBlack">Aplicar tema Monet AMOLED Negro</string>
+    <string name="OpexgramMonetApplied">Tema Monet aplicado</string>
     <string name="OpexgramAvatarShape">Formas de avatar personalizadas</string>
     <string name="OpexgramAvatarShapeInfo">Usa avatares redondeados/squircle en los chats</string>
     <string name="OpexgramUiRounding">Bordes redondeados mejorados</string>
@@ -22,6 +26,12 @@
     <string name="OpexgramAiHeader">Opexgram IA y voz</string>
     <string name="OpexgramAiEnabled">Activar Opexgram IA</string>
     <string name="OpexgramAiEnabledInfo">Preguntar, resumir, verificar hechos y analizar imágenes</string>
+    <string name="OpexgramAiEndpoint">Endpoint de API IA</string>
+    <string name="OpexgramAiApiKey">Clave API de IA</string>
+    <string name="OpexgramAiModel">Modelo de IA</string>
+    <string name="OpexgramAiTest">Probar conexión IA</string>
+    <string name="OpexgramAiTesting">Probando conexión IA…</string>
+    <string name="OpexgramAiTestOk">Conexión IA correcta</string>
     <string name="OpexgramAsrLocal">Transcripción de voz local (Sherpa-ONNX)</string>
     <string name="OpexgramAsrLocalInfo">Transcribe notas de voz sin conexión en el dispositivo</string>
 
@@ -30,6 +40,9 @@
     <string name="OpexgramHapticsInfo">Respuesta táctil con control de amplitud</string>
     <string name="OpexgramBackupCopy">Copiar respaldo de ajustes (JSON)</string>
     <string name="OpexgramBackupCopied">Ajustes de Opexgram copiados al portapapeles</string>
+    <string name="OpexgramBackupRestore">Restaurar ajustes desde portapapeles</string>
+    <string name="OpexgramBackupRestored">Ajustes de Opexgram restaurados</string>
+    <string name="OpexgramBackupInvalid">El portapapeles no contiene un JSON válido de Opexgram</string>
     <string name="OpexgramResetSettings">Restablecer ajustes de Opexgram</string>
     <string name="OpexgramResetDone">Ajustes de Opexgram restablecidos por defecto</string>
     <string name="OpexgramCreditsInfo">Opexgram sobre base Telegram 13.3.1. Algunas funciones inspiradas en exteraGram.</string>

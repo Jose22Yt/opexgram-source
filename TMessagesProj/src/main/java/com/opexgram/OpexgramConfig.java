@@ -24,8 +24,14 @@ public final class OpexgramConfig {
     public static final String KEY_DISABLE_AUTOPLAY = "disable_autoplay";
 
     public static final String KEY_AI_ENABLED = "ai_enabled";
+    public static final String KEY_AI_ENDPOINT = "ai_endpoint";
+    public static final String KEY_AI_API_KEY = "ai_api_key";
+    public static final String KEY_AI_MODEL = "ai_model";
     public static final String KEY_ASR_LOCAL = "asr_local";
     public static final String KEY_HAPTICS = "custom_haptics";
+
+    public static final String DEFAULT_AI_ENDPOINT = "https://api.openai.com/v1/chat/completions";
+    public static final String DEFAULT_AI_MODEL = "gpt-4o-mini";
 
     private static SharedPreferences prefs;
 
@@ -40,6 +46,9 @@ public final class OpexgramConfig {
     public static boolean disableAutoplay = false;
 
     public static boolean aiEnabled = true;
+    public static String aiEndpoint = DEFAULT_AI_ENDPOINT;
+    public static String aiApiKey = "";
+    public static String aiModel = DEFAULT_AI_MODEL;
     public static boolean asrLocal = true;
     public static boolean customHaptics = true;
 
@@ -73,6 +82,9 @@ public final class OpexgramConfig {
         disableAutoplay = p.getBoolean(KEY_DISABLE_AUTOPLAY, false);
 
         aiEnabled = p.getBoolean(KEY_AI_ENABLED, true);
+        aiEndpoint = p.getString(KEY_AI_ENDPOINT, DEFAULT_AI_ENDPOINT);
+        aiApiKey = p.getString(KEY_AI_API_KEY, "");
+        aiModel = p.getString(KEY_AI_MODEL, DEFAULT_AI_MODEL);
         asrLocal = p.getBoolean(KEY_ASR_LOCAL, true);
         customHaptics = p.getBoolean(KEY_HAPTICS, true);
         loaded = true;
@@ -100,6 +112,30 @@ public final class OpexgramConfig {
         }
     }
 
+    public static void setString(String key, String value) {
+        ensureLoaded();
+        String safe = value != null ? value.trim() : "";
+        switch (key) {
+            case KEY_AI_ENDPOINT:
+                aiEndpoint = safe.isEmpty() ? DEFAULT_AI_ENDPOINT : safe;
+                safe = aiEndpoint;
+                break;
+            case KEY_AI_API_KEY:
+                aiApiKey = safe;
+                break;
+            case KEY_AI_MODEL:
+                aiModel = safe.isEmpty() ? DEFAULT_AI_MODEL : safe;
+                safe = aiModel;
+                break;
+            default:
+                break;
+        }
+        SharedPreferences p = getPrefs();
+        if (p != null) {
+            p.edit().putString(key, safe).apply();
+        }
+    }
+
     public static String exportToJson() {
         ensureLoaded();
         try {
@@ -114,11 +150,41 @@ public final class OpexgramConfig {
             obj.put(KEY_HIDE_STORIES, hideStories);
             obj.put(KEY_DISABLE_AUTOPLAY, disableAutoplay);
             obj.put(KEY_AI_ENABLED, aiEnabled);
+            obj.put(KEY_AI_ENDPOINT, aiEndpoint);
+            obj.put(KEY_AI_MODEL, aiModel);
             obj.put(KEY_ASR_LOCAL, asrLocal);
             obj.put(KEY_HAPTICS, customHaptics);
             return obj.toString(2);
         } catch (Exception e) {
             return "{}";
+        }
+    }
+
+    public static boolean importFromJson(String rawJson) {
+        if (rawJson == null || rawJson.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            JSONObject obj = new JSONObject(rawJson);
+            if (!"opexgram-config-v1".equals(obj.optString("format"))) {
+                return false;
+            }
+            if (obj.has(KEY_MONET_THEME)) setBool(KEY_MONET_THEME, obj.getBoolean(KEY_MONET_THEME));
+            if (obj.has(KEY_AVATAR_SHAPE)) setBool(KEY_AVATAR_SHAPE, obj.getBoolean(KEY_AVATAR_SHAPE));
+            if (obj.has(KEY_UI_ROUNDING)) setBool(KEY_UI_ROUNDING, obj.getBoolean(KEY_UI_ROUNDING));
+            if (obj.has(KEY_SHADERS_FX)) setBool(KEY_SHADERS_FX, obj.getBoolean(KEY_SHADERS_FX));
+            if (obj.has(KEY_SHOW_ACCOUNT_AGE)) setBool(KEY_SHOW_ACCOUNT_AGE, obj.getBoolean(KEY_SHOW_ACCOUNT_AGE));
+            if (obj.has(KEY_SWIPE_SAVE)) setBool(KEY_SWIPE_SAVE, obj.getBoolean(KEY_SWIPE_SAVE));
+            if (obj.has(KEY_HIDE_STORIES)) setBool(KEY_HIDE_STORIES, obj.getBoolean(KEY_HIDE_STORIES));
+            if (obj.has(KEY_DISABLE_AUTOPLAY)) setBool(KEY_DISABLE_AUTOPLAY, obj.getBoolean(KEY_DISABLE_AUTOPLAY));
+            if (obj.has(KEY_AI_ENABLED)) setBool(KEY_AI_ENABLED, obj.getBoolean(KEY_AI_ENABLED));
+            if (obj.has(KEY_AI_ENDPOINT)) setString(KEY_AI_ENDPOINT, obj.getString(KEY_AI_ENDPOINT));
+            if (obj.has(KEY_AI_MODEL)) setString(KEY_AI_MODEL, obj.getString(KEY_AI_MODEL));
+            if (obj.has(KEY_ASR_LOCAL)) setBool(KEY_ASR_LOCAL, obj.getBoolean(KEY_ASR_LOCAL));
+            if (obj.has(KEY_HAPTICS)) setBool(KEY_HAPTICS, obj.getBoolean(KEY_HAPTICS));
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 

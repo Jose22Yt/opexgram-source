@@ -5,6 +5,10 @@
     <string name="OpexgramAppearanceHeader">Appearance &amp; Material You</string>
     <string name="OpexgramMonetTheme">Monet Dynamic Theme</string>
     <string name="OpexgramMonetThemeInfo">Adapt interface colors to your Android wallpaper</string>
+    <string name="OpexgramMonetApplyDark">Apply Monet Dark Theme</string>
+    <string name="OpexgramMonetApplyLight">Apply Monet Light Theme</string>
+    <string name="OpexgramMonetApplyBlack">Apply Monet AMOLED Black Theme</string>
+    <string name="OpexgramMonetApplied">Monet theme applied</string>
     <string name="OpexgramAvatarShape">Custom Avatar Shapes</string>
     <string name="OpexgramAvatarShapeInfo">Use rounded/squircle avatar styles across chats</string>
     <string name="OpexgramUiRounding">Enhanced UI Rounding</string>
@@ -22,6 +26,12 @@
     <string name="OpexgramAiHeader">Opexgram AI &amp; Voice</string>
     <string name="OpexgramAiEnabled">Enable Opexgram AI</string>
     <string name="OpexgramAiEnabledInfo">Ask, summarize, fact-check and analyze images</string>
+    <string name="OpexgramAiEndpoint">AI API Endpoint</string>
+    <string name="OpexgramAiApiKey">AI API Key</string>
+    <string name="OpexgramAiModel">AI Model</string>
+    <string name="OpexgramAiTest">Test AI Connection</string>
+    <string name="OpexgramAiTesting">Testing AI connection…</string>
+    <string name="OpexgramAiTestOk">AI connection OK</string>
     <string name="OpexgramAsrLocal">Local Voice Transcription (Sherpa-ONNX)</string>
     <string name="OpexgramAsrLocalInfo">Transcribe voice notes offline on-device</string>
 
@@ -30,6 +40,9 @@
     <string name="OpexgramHapticsInfo">Amplitude-controlled tactile feedback</string>
     <string name="OpexgramBackupCopy">Copy Settings Backup (JSON)</string>
     <string name="OpexgramBackupCopied">Opexgram settings copied to clipboard</string>
+    <string name="OpexgramBackupRestore">Restore Settings from Clipboard</string>
+    <string name="OpexgramBackupRestored">Opexgram settings restored</string>
+    <string name="OpexgramBackupInvalid">Clipboard does not contain valid Opexgram settings JSON</string>
     <string name="OpexgramResetSettings">Reset Opexgram Settings</string>
     <string name="OpexgramResetDone">Opexgram settings restored to defaults</string>
     <string name="OpexgramCreditsInfo">Opexgram on Telegram 13.3.1 base. Some features inspired by exteraGram.</string>

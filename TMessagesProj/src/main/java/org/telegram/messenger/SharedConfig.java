@@ -745,10 +745,14 @@ public class SharedConfig {
     }
 
     public static boolean isAutoplayVideo() {
+        com.opexgram.OpexgramConfig.ensureLoaded();
+        if (com.opexgram.OpexgramConfig.disableAutoplay) return false;
         return LiteMode.isEnabled(LiteMode.FLAG_AUTOPLAY_VIDEOS);
     }
 
     public static boolean isAutoplayGifs() {
+        com.opexgram.OpexgramConfig.ensureLoaded();
+        if (com.opexgram.OpexgramConfig.disableAutoplay) return false;
         return LiteMode.isEnabled(LiteMode.FLAG_AUTOPLAY_GIFS);
     }
 
