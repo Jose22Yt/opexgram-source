@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OpexgramSettings">Ajustes de Opexgram</string>
+    <string name="OpexgramSettingsInfo">Apariencia, IA, chats, hápticos y herramientas</string>
+    <string name="OpexgramAppearanceHeader">Apariencia y Material You</string>
+    <string name="OpexgramMonetTheme">Tema dinámico Monet</string>
+    <string name="OpexgramMonetThemeInfo">Adapta los colores de la interfaz a tu fondo de pantalla</string>
+    <string name="OpexgramAvatarShape">Formas de avatar personalizadas</string>
+    <string name="OpexgramAvatarShapeInfo">Usa avatares redondeados/squircle en los chats</string>
+    <string name="OpexgramUiRounding">Bordes redondeados mejorados</string>
+    <string name="OpexgramShadersFx">Shaders y efectos visuales</string>
+    <string name="OpexgramShadersFxInfo">Activa los efectos visuales Aurora, Glow y Portal</string>
+
+    <string name="OpexgramChatsHeader">Chats y mensajes</string>
+    <string name="OpexgramShowAccountAge">Mostrar antigüedad de cuenta</string>
+    <string name="OpexgramShowAccountAgeInfo">Estima la fecha de registro en perfiles de usuario</string>
+    <string name="OpexgramSwipeSave">Deslizar para guardar / reintentar</string>
+    <string name="OpexgramSwipeSaveInfo">Acciones rápidas por gesto en mensajes</string>
+    <string name="OpexgramHideStories">Ocultar barra de historias</string>
+    <string name="OpexgramDisableAutoplay">Desactivar reproducción automática</string>
+
+    <string name="OpexgramAiHeader">Opexgram IA y voz</string>
+    <string name="OpexgramAiEnabled">Activar Opexgram IA</string>
+    <string name="OpexgramAiEnabledInfo">Preguntar, resumir, verificar hechos y analizar imágenes</string>
+    <string name="OpexgramAsrLocal">Transcripción de voz local (Sherpa-ONNX)</string>
+    <string name="OpexgramAsrLocalInfo">Transcribe notas de voz sin conexión en el dispositivo</string>
+
+    <string name="OpexgramToolsHeader">Hápticos, respaldo e información</string>
+    <string name="OpexgramHaptics">Hápticos personalizados de Opexgram</string>
+    <string name="OpexgramHapticsInfo">Respuesta táctil con control de amplitud</string>
+    <string name="OpexgramBackupCopy">Copiar respaldo de ajustes (JSON)</string>
+    <string name="OpexgramBackupCopied">Ajustes de Opexgram copiados al portapapeles</string>
+    <string name="OpexgramResetSettings">Restablecer ajustes de Opexgram</string>
+    <string name="OpexgramResetDone">Ajustes de Opexgram restablecidos por defecto</string>
+    <string name="OpexgramCreditsInfo">Opexgram sobre base Telegram 13.3.1. Algunas funciones inspiradas en exteraGram.</string>
+    <string name="OpexgramAccountAgeLabel">Registro estimado</string>
+</resources>

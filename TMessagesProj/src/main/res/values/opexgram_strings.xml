@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OpexgramSettings">Opexgram Settings</string>
+    <string name="OpexgramSettingsInfo">Appearance, AI, chats, haptics &amp; tools</string>
+    <string name="OpexgramAppearanceHeader">Appearance &amp; Material You</string>
+    <string name="OpexgramMonetTheme">Monet Dynamic Theme</string>
+    <string name="OpexgramMonetThemeInfo">Adapt interface colors to your Android wallpaper</string>
+    <string name="OpexgramAvatarShape">Custom Avatar Shapes</string>
+    <string name="OpexgramAvatarShapeInfo">Use rounded/squircle avatar styles across chats</string>
+    <string name="OpexgramUiRounding">Enhanced UI Rounding</string>
+    <string name="OpexgramShadersFx">Visual Shaders &amp; Effects</string>
+    <string name="OpexgramShadersFxInfo">Enable Aurora, Glow and Portal visual effects</string>
+
+    <string name="OpexgramChatsHeader">Chats &amp; Messages</string>
+    <string name="OpexgramShowAccountAge">Show Account Age</string>
+    <string name="OpexgramShowAccountAgeInfo">Estimate account creation date on user profiles</string>
+    <string name="OpexgramSwipeSave">Swipe to Save / Retry</string>
+    <string name="OpexgramSwipeSaveInfo">Quick gesture actions on messages</string>
+    <string name="OpexgramHideStories">Hide Stories Bar</string>
+    <string name="OpexgramDisableAutoplay">Disable Media Autoplay</string>
+
+    <string name="OpexgramAiHeader">Opexgram AI &amp; Voice</string>
+    <string name="OpexgramAiEnabled">Enable Opexgram AI</string>
+    <string name="OpexgramAiEnabledInfo">Ask, summarize, fact-check and analyze images</string>
+    <string name="OpexgramAsrLocal">Local Voice Transcription (Sherpa-ONNX)</string>
+    <string name="OpexgramAsrLocalInfo">Transcribe voice notes offline on-device</string>
+
+    <string name="OpexgramToolsHeader">Haptics, Backup &amp; Info</string>
+    <string name="OpexgramHaptics">Opexgram Custom Haptics</string>
+    <string name="OpexgramHapticsInfo">Amplitude-controlled tactile feedback</string>
+    <string name="OpexgramBackupCopy">Copy Settings Backup (JSON)</string>
+    <string name="OpexgramBackupCopied">Opexgram settings copied to clipboard</string>
+    <string name="OpexgramResetSettings">Reset Opexgram Settings</string>
+    <string name="OpexgramResetDone">Opexgram settings restored to defaults</string>
+    <string name="OpexgramCreditsInfo">Opexgram on Telegram 13.3.1 base. Some features inspired by exteraGram.</string>
+    <string name="OpexgramAccountAgeLabel">Estimated Registration</string>
+</resources>

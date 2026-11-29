@@ -1,0 +1,127 @@
+uniform float2 size;
+uniform float density;
+uniform float corner;
+uniform float baseline;
+uniform float time;
+uniform float shown;
+uniform float progress;
+uniform float fail;
+uniform float ending;
+uniform float bloom;
+layout(color) uniform half4 cf;
+layout(color) uniform half4 c0;
+layout(color) uniform half4 c1;
+layout(color) uniform half4 c2;
+layout(color) uniform half4 c3;
+
+float edgeDistance(float2 p, float2 extent, float r) {
+    float2 q = abs(p) - extent + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+}
+
+float3 palette(float h) {
+    float x = abs(fract(h) * 2.0 - 1.0) * 3.0;
+    float3 color = mix(float3(c0.rgb), float3(c1.rgb), smoothstep(0.0, 1.0, x));
+    color = mix(color, float3(c2.rgb), smoothstep(1.0, 2.0, x));
+    return mix(color, float3(c3.rgb), smoothstep(2.0, 3.0, x));
+}
+
+float hash(float n) {
+    return fract(sin(n) * 43758.5453);
+}
+
+float noise(float2 x) {
+    float2 i = floor(x);
+    float2 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    float n = i.x + i.y * 57.0;
+    return mix(mix(hash(n), hash(n + 1.0), f.x), mix(hash(n + 57.0), hash(n + 58.0), f.x), f.y);
+}
+
+float fbm(float2 x) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 3; i++) {
+        v += a * noise(x);
+        x = x * 2.03 + 17.0;
+        a *= 0.5;
+    }
+    return v / 0.875;
+}
+
+float grain(float2 p) {
+    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));
+}
+
+half4 main(float2 p) {
+    float2 q = p / density;
+    float width = size.x / density;
+    float above = (baseline - p.y) / density;
+    float h = max(above, 0.0);
+    float floorMask = smoothstep(-3.0, 0.0, above);
+    float t = time;
+    float pg = progress;
+    float speed = 1.0 + 0.8 * pg;
+    float drift = t * speed;
+    float retract = max(1.0 - fail, 0.0);
+    float burst = ending < 0.0 ? 0.0 : exp(-(ending - 0.15) * (ending - 0.15) / 0.02);
+    float exhale = ending < 0.0 ? 0.0 : smoothstep(0.0, 1.0, ending);
+    float lift = (ending < 0.0 ? 0.3 + 0.7 * shown : 1.0 + 0.5 * exhale) * retract;
+
+    float reach = bloom * (width * 0.5 + 90.0);
+    float open = (1.0 - smoothstep(reach - 90.0, reach, abs(q.x - width * 0.5))) * floorMask;
+
+    float base = (150.0 + 100.0 * pg) * lift;
+    float bend = clamp(h / 180.0, 0.0, 1.0);
+    float wx = fbm(float2(q.x * 0.005 + drift * 0.03, h * 0.0035 - t * 0.05));
+    float wy = fbm(float2(q.x * 0.004 - drift * 0.02 + 5.2, h * 0.003 + t * 0.045));
+    float x = q.x + (wx - 0.5) * 120.0 * bend;
+    float swell = fbm(float2(x * 0.005 + drift * 0.045, t * 0.04));
+    float ripple = 0.5 + 0.5 * sin(x * 0.014 - drift * 0.6 + swell * 5.0);
+    float top = max(base * (0.45 + 0.5 * swell + 0.2 * ripple), 1.0);
+    float body = 1.0 - smoothstep(top * 0.05, top, h);
+    float folds = smoothstep(0.15, 0.85, noise(float2(x * 0.045 + drift * 0.25, h * 0.005 - t * 0.15)));
+    folds = mix(1.0, 0.62 + 0.38 * folds, smoothstep(0.0, top * 0.4, h));
+    float shimmer = 0.88 + 0.12 * sin(h * 0.04 - t * 2.2 * speed + wy * 4.0);
+    float cd = (h - top * 0.62) / (top * 0.22 + 4.0);
+    float crest = exp(-cd * cd) * (0.35 + 0.65 * ripple) * body;
+
+    float x2 = q.x * 0.85 + (wy - 0.5) * 150.0 * bend + 40.0;
+    float swell2 = fbm(float2(x2 * 0.004 - drift * 0.025, t * 0.03 + 9.0));
+    float top2 = max(base * (0.95 + 0.65 * swell2), 1.0);
+    float veil = 1.0 - smoothstep(0.0, top2, h);
+    veil = veil * veil * (0.55 + 0.45 * wx);
+    float ground = exp(-h / 9.0) + 0.4 * exp(-h / 30.0);
+
+    float edge = min(q.x, width - q.x);
+    float climb = (top + 80.0) * 2.2;
+    float rise = 1.0 - smoothstep(climb * 0.2, climb, h);
+    float flow = 0.6 + 0.4 * sin(h * 0.035 - t * 2.4 * speed);
+    float stream = (exp(-edge / 4.0) * 0.6 + exp(-edge / 22.0) * 0.16) * rise * flow
+            * smoothstep(0.6, 1.0, bloom) * floorMask * retract;
+
+    float2 center = size * 0.5;
+    float d = max(0.0, -edgeDistance(p - center, center, corner)) / density;
+    float rim = exp(-d / 1.4) * 0.18 * bloom;
+
+    float level = clamp(h / top, 0.0, 1.5);
+    float3 color = palette(q.x / width * 0.45 + level * 0.35 + wx * 0.3 + t * 0.03);
+    float3 veilColor = palette(q.x / width * 0.3 + 0.5 + wy * 0.3 + t * 0.02);
+    float3 sideColor = palette(h / 500.0 + t * 0.03);
+
+    float aFront = clamp(body * folds * shimmer * 0.8 + ground * 0.42, 0.0, 1.0) * open;
+    float aVeil = veil * 0.3 * open;
+    float aCrest = crest * (0.32 + 0.5 * burst) * open;
+    float3 rgb = color * aFront + veilColor * aVeil + mix(color, float3(1.0), 0.25) * aCrest
+            + sideColor * stream + palette(t * 0.05) * rim + float3(1.0) * ground * 0.06 * open;
+    float alpha = aFront + aVeil + aCrest + stream + rim;
+    rgb = mix(rgb, float3(cf.rgb) * alpha, sqrt(fail));
+    float boost = shown * (1.0 + 0.35 * burst);
+    float scale = boost / max(1.0, alpha * boost);
+    alpha *= scale;
+    rgb = min(rgb * scale, float3(alpha));
+    float n = (grain(p) - 0.5) / 255.0 * step(0.004, alpha);
+    alpha = clamp(alpha + n, 0.0, 1.0);
+    rgb = clamp(rgb + n, 0.0, alpha);
+    return half4(half3(rgb), half(alpha));
+}
