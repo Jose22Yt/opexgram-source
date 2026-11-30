@@ -1278,6 +1278,8 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_OPEXGRAM_AI_SUMMARY = 9101;
     public final static int OPTION_OPEXGRAM_AI_FACTCHECK = 9102;
     private final static int opexgram_export_chat = 9103;
+    private final static int opexgram_ask_ai = 9104;
+    public final static int OPTION_OPEXGRAM_AI_IMAGE = 9105;
     public final static int OPTION_TRANSCRIBE = 30;
     public final static int OPTION_HIDE_SPONSORED_MESSAGE = 31;
     public final static int OPTION_VIEW_IN_TOPIC = 32;
@@ -3867,6 +3869,12 @@ public class ChatActivity extends BaseFragment implements
                 } else if (id == opexgram_export_chat) {
                     String title = currentChat != null ? currentChat.title : (currentUser != null ? UserObject.getUserName(currentUser) : "OpexGram_Chat");
                     com.opexgram.ui.OpexgramChatHelper.exportLoadedMessages(ChatActivity.this, title, messages);
+                } else if (id == opexgram_ask_ai) {
+                    com.opexgram.ui.OpexgramChatHelper.openAskAiDialog(ChatActivity.this, ans -> {
+                        if (chatActivityEnterView != null) {
+                            chatActivityEnterView.setFieldText(ans);
+                        }
+                    });
                 } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;
@@ -4444,6 +4452,9 @@ public class ChatActivity extends BaseFragment implements
                 clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
                 headerItem.lazilyAddSubItem(opexgram_export_chat, R.drawable.msg_shareout, LocaleController.getString(R.string.OpexgramExportChat));
+                if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ENABLED, true) && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ASK, true)) {
+                    headerItem.lazilyAddSubItem(opexgram_ask_ai, R.drawable.opexgram_settings_ai, LocaleController.getString(R.string.OpexgramAiAsk));
+                }
             }
             boolean addedSettings = false;
             if (!isTopic) {
@@ -34397,6 +34408,9 @@ public class ChatActivity extends BaseFragment implements
             case OPTION_OPEXGRAM_AI_FACTCHECK:
                 com.opexgram.ui.OpexgramChatHelper.runAiOnMessage(this, selectedObject, true);
                 break;
+            case OPTION_OPEXGRAM_AI_IMAGE:
+                com.opexgram.ui.OpexgramChatHelper.runAiOnPhoto(this, currentAccount, selectedObject);
+                break;
             case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;
@@ -46725,6 +46739,11 @@ public class ChatActivity extends BaseFragment implements
                             icons.add(R.drawable.opexgram_settings_ai);
                         }
                     }
+                }
+                if (selectedObject != null && selectedObject.isPhoto() && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ENABLED, true) && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_IMAGE, true)) {
+                    items.add(LocaleController.getString(R.string.OpexgramAiImage));
+                    options.add(OPTION_OPEXGRAM_AI_IMAGE);
+                    icons.add(R.drawable.opexgram_settings_ai);
                 }
                 if (message.canEditMessage(currentChat) && message.type != MessageObject.TYPE_POLL || chatMode == MODE_WELCOME_MESSAGES) {
                     items.add(LocaleController.getString(R.string.Edit));
