@@ -63,25 +63,25 @@ public class OpexgramSettingsActivity extends UniversalFragment {
 
     @Override
     protected CharSequence getTitle() {
-        return getString(R.string.OpexgramSettings);
+        return com.opexgram.OpexgramStrings.get(R.string.OpexgramSettings);
     }
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        items.add(UItem.asHeader(getString(R.string.OpexgramCategories)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_GENERAL, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.filled_profile_settings, getString(R.string.OpexgramCategoryGeneral)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_APPEARANCE, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.opexgram_settings_appearance, getString(R.string.OpexgramCategoryAppearance)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_CHATS, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_chat, getString(R.string.OpexgramCategoryChats)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_MEDIA, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.filled_widget_music, getString(R.string.OpexgramCategoryMedia)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_AI, IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom, R.drawable.opexgram_settings_ai, getString(R.string.OpexgramCategoryAi)));
-        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_OTHER, IconBackgroundColors.GRAY.top, IconBackgroundColors.GRAY.bottom, R.drawable.settings_features, getString(R.string.OpexgramOther)));
+        items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramCategories)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_GENERAL, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.filled_profile_settings, com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryGeneral)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_APPEARANCE, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.opexgram_settings_appearance, com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryAppearance)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_CHATS, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_chat, com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryChats)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_MEDIA, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.filled_widget_music, com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryMedia)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_AI, IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom, R.drawable.opexgram_settings_ai, com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryAi)));
+        items.add(SettingsActivity.SettingCell.Factory.of(ID_CAT_OTHER, IconBackgroundColors.GRAY.top, IconBackgroundColors.GRAY.bottom, R.drawable.settings_features, com.opexgram.OpexgramStrings.get(R.string.OpexgramOther)));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader(getString(R.string.OpexgramLinks)));
-        items.add(UItem.asButton(ID_LINK_CHANNEL, R.drawable.msg_channel, getString(R.string.OpexgramChannel), getString(R.string.OpexgramChannelValue)));
-        items.add(UItem.asButton(ID_LINK_FORUM, R.drawable.msg_discussion, getString(R.string.OpexgramForum), getString(R.string.OpexgramForumValue)));
-        items.add(UItem.asButton(ID_LINK_GITHUB, R.drawable.msg_openprofile, getString(R.string.OpexgramSourceRepo), getString(R.string.OpexgramSourceRepoValue)));
-        items.add(UItem.asShadow("OpexGram " + BuildVars.BUILD_VERSION_STRING + " · " + getString(R.string.OpexgramCreditsInfo)));
+        items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramLinks)));
+        items.add(UItem.asButton(ID_LINK_CHANNEL, R.drawable.msg_channel, com.opexgram.OpexgramStrings.get(R.string.OpexgramChannel), com.opexgram.OpexgramStrings.get(R.string.OpexgramChannelValue)));
+        items.add(UItem.asButton(ID_LINK_FORUM, R.drawable.msg_discussion, com.opexgram.OpexgramStrings.get(R.string.OpexgramForum), com.opexgram.OpexgramStrings.get(R.string.OpexgramForumValue)));
+        items.add(UItem.asButton(ID_LINK_GITHUB, R.drawable.msg_openprofile, com.opexgram.OpexgramStrings.get(R.string.OpexgramSourceRepo), com.opexgram.OpexgramStrings.get(R.string.OpexgramSourceRepoValue)));
+        items.add(UItem.asShadow("OpexGram " + BuildVars.BUILD_VERSION_STRING + " · " + com.opexgram.OpexgramStrings.get(R.string.OpexgramCreditsInfo)));
     }
 
     @Override

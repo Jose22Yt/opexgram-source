@@ -4451,9 +4451,9 @@ public class ChatActivity extends BaseFragment implements
             if (!isTopic && !ChatObject.isMonoForum(currentChat)) {
                 clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
-                headerItem.lazilyAddSubItem(opexgram_export_chat, R.drawable.msg_shareout, LocaleController.getString(R.string.OpexgramExportChat));
+                headerItem.lazilyAddSubItem(opexgram_export_chat, R.drawable.msg_shareout, com.opexgram.OpexgramStrings.get(R.string.OpexgramExportChat));
                 if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ENABLED, true) && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ASK, true)) {
-                    headerItem.lazilyAddSubItem(opexgram_ask_ai, R.drawable.opexgram_settings_ai, LocaleController.getString(R.string.OpexgramAiAsk));
+                    headerItem.lazilyAddSubItem(opexgram_ask_ai, R.drawable.opexgram_settings_ai, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk));
                 }
             }
             boolean addedSettings = false;
@@ -46729,19 +46729,19 @@ public class ChatActivity extends BaseFragment implements
                     com.opexgram.OpexgramConfig.ensureLoaded();
                     if (com.opexgram.OpexgramConfig.aiEnabled) {
                         if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_SUMMARY, true)) {
-                            items.add(LocaleController.getString(R.string.OpexgramAiSummary));
+                            items.add(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiSummary));
                             options.add(OPTION_OPEXGRAM_AI_SUMMARY);
                             icons.add(R.drawable.opexgram_settings_ai);
                         }
                         if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_FACTCHECK, true)) {
-                            items.add(LocaleController.getString(R.string.OpexgramAiFactCheck));
+                            items.add(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiFactCheck));
                             options.add(OPTION_OPEXGRAM_AI_FACTCHECK);
                             icons.add(R.drawable.opexgram_settings_ai);
                         }
                     }
                 }
                 if (selectedObject != null && selectedObject.isPhoto() && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_ENABLED, true) && com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_IMAGE, true)) {
-                    items.add(LocaleController.getString(R.string.OpexgramAiImage));
+                    items.add(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiImage));
                     options.add(OPTION_OPEXGRAM_AI_IMAGE);
                     icons.add(R.drawable.opexgram_settings_ai);
                 }

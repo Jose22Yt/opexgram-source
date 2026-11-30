@@ -130,12 +130,12 @@ public class OpexgramCategoryActivity extends UniversalFragment {
     @Override
     protected CharSequence getTitle() {
         switch (category) {
-            case CATEGORY_GENERAL: return getString(R.string.OpexgramCategoryGeneral);
-            case CATEGORY_APPEARANCE: return getString(R.string.OpexgramCategoryAppearance);
-            case CATEGORY_CHATS: return getString(R.string.OpexgramCategoryChats);
-            case CATEGORY_MEDIA: return getString(R.string.OpexgramCategoryMedia);
-            case CATEGORY_AI: return getString(R.string.OpexgramCategoryAi);
-            default: return getString(R.string.OpexgramOther);
+            case CATEGORY_GENERAL: return com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryGeneral);
+            case CATEGORY_APPEARANCE: return com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryAppearance);
+            case CATEGORY_CHATS: return com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryChats);
+            case CATEGORY_MEDIA: return com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryMedia);
+            case CATEGORY_AI: return com.opexgram.OpexgramStrings.get(R.string.OpexgramCategoryAi);
+            default: return com.opexgram.OpexgramStrings.get(R.string.OpexgramOther);
         }
     }
 
@@ -144,16 +144,16 @@ public class OpexgramCategoryActivity extends UniversalFragment {
         OpexgramConfig.ensureLoaded();
         switch (category) {
             case CATEGORY_GENERAL:
-                items.add(UItem.asHeader(getString(R.string.OpexgramGeneralHeader)));
-                items.add(UItem.asCheck(ID_SHOW_ACCOUNT_AGE, getString(R.string.OpexgramShowAccountAge)).setChecked(OpexgramConfig.showAccountAge));
-                items.add(UItem.asCheck(ID_SHOW_USER_ID, getString(R.string.OpexgramShowUserId)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_SHOW_USER_ID, true)));
-                items.add(UItem.asCheck(ID_HIDE_STORIES, getString(R.string.OpexgramHideStories)).setChecked(OpexgramConfig.hideStories));
-                items.add(UItem.asShadow(getString(R.string.OpexgramShowAccountAgeInfo)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramGeneralHeader)));
+                items.add(UItem.asCheck(ID_SHOW_ACCOUNT_AGE, com.opexgram.OpexgramStrings.get(R.string.OpexgramShowAccountAge)).setChecked(OpexgramConfig.showAccountAge));
+                items.add(UItem.asCheck(ID_SHOW_USER_ID, com.opexgram.OpexgramStrings.get(R.string.OpexgramShowUserId)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_SHOW_USER_ID, true)));
+                items.add(UItem.asCheck(ID_HIDE_STORIES, com.opexgram.OpexgramStrings.get(R.string.OpexgramHideStories)).setChecked(OpexgramConfig.hideStories));
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramShowAccountAgeInfo)));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramHapticsHeader)));
-                items.add(UItem.asCheck(ID_HAPTICS, getString(R.string.OpexgramHaptics)).setChecked(OpexgramConfig.customHaptics));
-                items.add(UItem.asCheck(ID_HAPTICS_CONTROLS, getString(R.string.OpexgramHapticsControls)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HAPTICS_CONTROLS, true)));
-                items.add(UItem.asShadow(getString(R.string.OpexgramHapticsInfo)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramHapticsHeader)));
+                items.add(UItem.asCheck(ID_HAPTICS, com.opexgram.OpexgramStrings.get(R.string.OpexgramHaptics)).setChecked(OpexgramConfig.customHaptics));
+                items.add(UItem.asCheck(ID_HAPTICS_CONTROLS, com.opexgram.OpexgramStrings.get(R.string.OpexgramHapticsControls)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HAPTICS_CONTROLS, true)));
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramHapticsInfo)));
                 break;
 
             case CATEGORY_APPEARANCE:
@@ -162,44 +162,44 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 String[] titleStyles = {"Opexgram", "Name", "@Username", "Chats", "Logo"};
                 int tIdx = Math.max(0, Math.min(4, OpexgramConfig.getInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, 0)));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramAppearanceHeader)));
-                items.add(UItem.asCheck(ID_MONET_THEME, getString(R.string.OpexgramMonetTheme)).setChecked(OpexgramConfig.monetTheme));
-                items.add(UItem.asButton(ID_MONET_DARK, getString(R.string.OpexgramMonetApplyDark)));
-                items.add(UItem.asButton(ID_MONET_LIGHT, getString(R.string.OpexgramMonetApplyLight)));
-                items.add(UItem.asButton(ID_MONET_BLACK, getString(R.string.OpexgramMonetApplyBlack)));
-                items.add(UItem.asShadow(getString(R.string.OpexgramMonetThemeInfo)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramAppearanceHeader)));
+                items.add(UItem.asCheck(ID_MONET_THEME, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetTheme)).setChecked(OpexgramConfig.monetTheme));
+                items.add(UItem.asButton(ID_MONET_DARK, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplyDark)));
+                items.add(UItem.asButton(ID_MONET_LIGHT, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplyLight)));
+                items.add(UItem.asButton(ID_MONET_BLACK, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplyBlack)));
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetThemeInfo)));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramShapeHeader)));
-                items.add(UItem.asButton(ID_AVATAR_SHAPE_KIND, getString(R.string.OpexgramAvatarShape), avatarShapes[aIdx]));
-                items.add(UItem.asButton(ID_BUBBLE_RADIUS, getString(R.string.OpexgramBubbleRadius), SharedConfig.bubbleRadius + " dp"));
-                items.add(UItem.asCheck(ID_BUBBLE_TAILS, getString(R.string.OpexgramBubbleTails)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_BUBBLE_TAILS, true)));
-                items.add(UItem.asCheck(ID_GLASS_MESSAGES, getString(R.string.OpexgramGlassMessages)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_MESSAGES, false)));
-                items.add(UItem.asButton(ID_GLASS_OPACITY, getString(R.string.OpexgramGlassOpacity), OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72) + "%"));
-                items.add(UItem.asCheck(ID_GLASS_BORDER, getString(R.string.OpexgramGlassBorder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_BORDER, true)));
-                items.add(UItem.asCheck(ID_POPUP_GLASS, getString(R.string.OpexgramPopupGlass)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_POPUP_GLASS, true)));
-                items.add(UItem.asCheck(ID_SHADERS_FX, getString(R.string.OpexgramShadersFx)).setChecked(OpexgramConfig.shadersFx));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramShapeHeader)));
+                items.add(UItem.asButton(ID_AVATAR_SHAPE_KIND, com.opexgram.OpexgramStrings.get(R.string.OpexgramAvatarShape), avatarShapes[aIdx]));
+                items.add(UItem.asButton(ID_BUBBLE_RADIUS, com.opexgram.OpexgramStrings.get(R.string.OpexgramBubbleRadius), SharedConfig.bubbleRadius + " dp"));
+                items.add(UItem.asCheck(ID_BUBBLE_TAILS, com.opexgram.OpexgramStrings.get(R.string.OpexgramBubbleTails)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_BUBBLE_TAILS, true)));
+                items.add(UItem.asCheck(ID_GLASS_MESSAGES, com.opexgram.OpexgramStrings.get(R.string.OpexgramGlassMessages)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_MESSAGES, false)));
+                items.add(UItem.asButton(ID_GLASS_OPACITY, com.opexgram.OpexgramStrings.get(R.string.OpexgramGlassOpacity), OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72) + "%"));
+                items.add(UItem.asCheck(ID_GLASS_BORDER, com.opexgram.OpexgramStrings.get(R.string.OpexgramGlassBorder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_BORDER, true)));
+                items.add(UItem.asCheck(ID_POPUP_GLASS, com.opexgram.OpexgramStrings.get(R.string.OpexgramPopupGlass)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_POPUP_GLASS, true)));
+                items.add(UItem.asCheck(ID_SHADERS_FX, com.opexgram.OpexgramStrings.get(R.string.OpexgramShadersFx)).setChecked(OpexgramConfig.shadersFx));
                 items.add(UItem.asShadow(null));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramScreensHeader)));
-                items.add(UItem.asButton(ID_HEADER_TITLE_STYLE, getString(R.string.OpexgramHeaderTitleStyle), titleStyles[tIdx]));
-                items.add(UItem.asCheck(ID_CENTERED_TITLE, getString(R.string.OpexgramCenteredTitle)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_CENTERED_TITLE, false)));
-                items.add(UItem.asCheck(ID_HEADER_HOLIDAYS, getString(R.string.OpexgramHeaderHolidays)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HEADER_HOLIDAYS, true)));
-                items.add(UItem.asCheck(ID_FOLDER_COUNTERS, getString(R.string.OpexgramFolderCounters)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_FOLDER_COUNTERS, true)));
-                items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, getString(R.string.OpexgramHideAllChatsFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_ALL_CHATS_FOLDER, false)));
-                items.add(UItem.asCheck(ID_REMEMBER_FOLDER, getString(R.string.OpexgramRememberLastFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_REMEMBER_LAST_FOLDER, true)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramScreensHeader)));
+                items.add(UItem.asButton(ID_HEADER_TITLE_STYLE, com.opexgram.OpexgramStrings.get(R.string.OpexgramHeaderTitleStyle), titleStyles[tIdx]));
+                items.add(UItem.asCheck(ID_CENTERED_TITLE, com.opexgram.OpexgramStrings.get(R.string.OpexgramCenteredTitle)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_CENTERED_TITLE, false)));
+                items.add(UItem.asCheck(ID_HEADER_HOLIDAYS, com.opexgram.OpexgramStrings.get(R.string.OpexgramHeaderHolidays)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HEADER_HOLIDAYS, true)));
+                items.add(UItem.asCheck(ID_FOLDER_COUNTERS, com.opexgram.OpexgramStrings.get(R.string.OpexgramFolderCounters)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_FOLDER_COUNTERS, true)));
+                items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, com.opexgram.OpexgramStrings.get(R.string.OpexgramHideAllChatsFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_ALL_CHATS_FOLDER, false)));
+                items.add(UItem.asCheck(ID_REMEMBER_FOLDER, com.opexgram.OpexgramStrings.get(R.string.OpexgramRememberLastFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_REMEMBER_LAST_FOLDER, true)));
                 items.add(UItem.asShadow(null));
                 break;
 
             case CATEGORY_CHATS:
-                items.add(UItem.asHeader(getString(R.string.OpexgramChatsHeader)));
-                items.add(UItem.asCheck(ID_QUOTE_ANON, getString(R.string.OpexgramQuoteAnonymity)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_QUOTE_ANONYMITY, false)));
-                items.add(UItem.asCheck(ID_HIDE_GIFT_BUTTON, getString(R.string.OpexgramHideGiftButton)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_GIFT_BUTTON, false)));
-                items.add(UItem.asShadow(getString(R.string.OpexgramExportChat)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramChatsHeader)));
+                items.add(UItem.asCheck(ID_QUOTE_ANON, com.opexgram.OpexgramStrings.get(R.string.OpexgramQuoteAnonymity)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_QUOTE_ANONYMITY, false)));
+                items.add(UItem.asCheck(ID_HIDE_GIFT_BUTTON, com.opexgram.OpexgramStrings.get(R.string.OpexgramHideGiftButton)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_GIFT_BUTTON, false)));
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramExportChat)));
                 break;
 
             case CATEGORY_MEDIA:
-                items.add(UItem.asHeader(getString(R.string.OpexgramMediaHeader)));
-                items.add(UItem.asCheck(ID_DISABLE_AUTOPLAY, getString(R.string.OpexgramDisableAutoplay)).setChecked(OpexgramConfig.disableAutoplay));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramMediaHeader)));
+                items.add(UItem.asCheck(ID_DISABLE_AUTOPLAY, com.opexgram.OpexgramStrings.get(R.string.OpexgramDisableAutoplay)).setChecked(OpexgramConfig.disableAutoplay));
                 items.add(UItem.asShadow(null));
                 break;
 
@@ -207,32 +207,32 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 String[] providers = {"OpenAI", "Gemini", "OpenRouter", "Custom"};
                 int pIdx = Math.max(0, Math.min(3, OpexgramConfig.getInt(OpexgramConfig.KEY_AI_PROVIDER, 0)));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramAiHeader)));
-                items.add(UItem.asCheck(ID_AI_ENABLED, getString(R.string.OpexgramAiEnabled)).setChecked(OpexgramConfig.aiEnabled));
-                items.add(UItem.asButton(ID_AI_PROVIDER, getString(R.string.OpexgramAiProvider), providers[pIdx]));
-                items.add(UItem.asButton(ID_AI_ENDPOINT, getString(R.string.OpexgramAiEndpoint), OpexgramConfig.aiEndpoint));
-                items.add(UItem.asButton(ID_AI_API_KEY, getString(R.string.OpexgramAiApiKey), OpexgramConfig.aiApiKey.isEmpty() ? "—" : "••••••••"));
-                items.add(UItem.asButton(ID_AI_MODEL, getString(R.string.OpexgramAiModel), OpexgramConfig.aiModel));
-                items.add(UItem.asButton(ID_AI_TEST, getString(R.string.OpexgramAiTest)));
-                items.add(UItem.asShadow(getString(R.string.OpexgramAiEnabledInfo)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiHeader)));
+                items.add(UItem.asCheck(ID_AI_ENABLED, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiEnabled)).setChecked(OpexgramConfig.aiEnabled));
+                items.add(UItem.asButton(ID_AI_PROVIDER, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiProvider), providers[pIdx]));
+                items.add(UItem.asButton(ID_AI_ENDPOINT, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiEndpoint), OpexgramConfig.aiEndpoint));
+                items.add(UItem.asButton(ID_AI_API_KEY, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiApiKey), OpexgramConfig.aiApiKey.isEmpty() ? "—" : "••••••••"));
+                items.add(UItem.asButton(ID_AI_MODEL, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiModel), OpexgramConfig.aiModel));
+                items.add(UItem.asButton(ID_AI_TEST, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiTest)));
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiEnabledInfo)));
 
-                items.add(UItem.asHeader(getString(R.string.OpexgramAiFeaturesHeader)));
-                items.add(UItem.asCheck(ID_AI_ASK, getString(R.string.OpexgramAiAsk)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_ASK, true)));
-                items.add(UItem.asCheck(ID_AI_SUMMARY, getString(R.string.OpexgramAiSummary)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_SUMMARY, true)));
-                items.add(UItem.asCheck(ID_AI_FACTCHECK, getString(R.string.OpexgramAiFactCheck)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_FACTCHECK, true)));
-                items.add(UItem.asCheck(ID_AI_WEBSEARCH, getString(R.string.OpexgramAiWebSearch)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_WEBSEARCH, false)));
-                items.add(UItem.asCheck(ID_AI_IMAGE, getString(R.string.OpexgramAiImage)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_IMAGE, true)));
-                items.add(UItem.asCheck(ID_ASR_LOCAL, getString(R.string.OpexgramAsrLocal)).setChecked(OpexgramConfig.asrLocal));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiFeaturesHeader)));
+                items.add(UItem.asCheck(ID_AI_ASK, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_ASK, true)));
+                items.add(UItem.asCheck(ID_AI_SUMMARY, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiSummary)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_SUMMARY, true)));
+                items.add(UItem.asCheck(ID_AI_FACTCHECK, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiFactCheck)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_FACTCHECK, true)));
+                items.add(UItem.asCheck(ID_AI_WEBSEARCH, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiWebSearch)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_WEBSEARCH, false)));
+                items.add(UItem.asCheck(ID_AI_IMAGE, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiImage)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_AI_IMAGE, true)));
+                items.add(UItem.asCheck(ID_ASR_LOCAL, com.opexgram.OpexgramStrings.get(R.string.OpexgramAsrLocal)).setChecked(OpexgramConfig.asrLocal));
                 items.add(UItem.asShadow(null));
                 break;
 
             case CATEGORY_OTHER:
             default:
-                items.add(UItem.asHeader(getString(R.string.OpexgramToolsHeader)));
-                items.add(UItem.asButton(ID_BACKUP_COPY, getString(R.string.OpexgramBackupCopy)));
-                items.add(UItem.asButton(ID_BACKUP_RESTORE, getString(R.string.OpexgramBackupRestore)));
-                items.add(UItem.asButton(ID_RESET_ALL, getString(R.string.OpexgramResetSettings)).red());
-                items.add(UItem.asShadow(getString(R.string.OpexgramCreditsInfo)));
+                items.add(UItem.asHeader(com.opexgram.OpexgramStrings.get(R.string.OpexgramToolsHeader)));
+                items.add(UItem.asButton(ID_BACKUP_COPY, com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupCopy)));
+                items.add(UItem.asButton(ID_BACKUP_RESTORE, com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupRestore)));
+                items.add(UItem.asButton(ID_RESET_ALL, com.opexgram.OpexgramStrings.get(R.string.OpexgramResetSettings)).red());
+                items.add(UItem.asShadow(com.opexgram.OpexgramStrings.get(R.string.OpexgramCreditsInfo)));
                 break;
         }
     }
@@ -260,22 +260,22 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_MONET_THEME:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_MONET_THEME, !OpexgramConfig.monetTheme);
                 if (OpexgramConfig.monetTheme && OpexgramThemeHelper.applyAutoMonetTheme()) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramMonetApplied)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplied)).show();
                 }
                 break;
             case ID_MONET_DARK:
                 if (OpexgramThemeHelper.applyBundledMonetTheme(OpexgramThemeHelper.MONET_DARK, "OpexGram Monet Dark")) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramMonetApplied)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplied)).show();
                 }
                 return;
             case ID_MONET_LIGHT:
                 if (OpexgramThemeHelper.applyBundledMonetTheme(OpexgramThemeHelper.MONET_LIGHT, "OpexGram Monet Light")) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramMonetApplied)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplied)).show();
                 }
                 return;
             case ID_MONET_BLACK:
                 if (OpexgramThemeHelper.applyBundledMonetTheme(OpexgramThemeHelper.MONET_BLACK, "OpexGram Monet Black")) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramMonetApplied)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramMonetApplied)).show();
                 }
                 return;
             case ID_AVATAR_SHAPE_KIND: {
@@ -355,28 +355,28 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 OpexgramConfig.applyAiProviderPreset((OpexgramConfig.getInt(OpexgramConfig.KEY_AI_PROVIDER, 0) + 1) % 4);
                 break;
             case ID_AI_ENDPOINT:
-                showInputDialog(getString(R.string.OpexgramAiEndpoint), OpexgramConfig.aiEndpoint, false, val -> {
+                showInputDialog(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiEndpoint), OpexgramConfig.aiEndpoint, false, val -> {
                     OpexgramConfig.setString(OpexgramConfig.KEY_AI_ENDPOINT, val);
                     listView.adapter.update(true);
                 });
                 return;
             case ID_AI_API_KEY:
-                showInputDialog(getString(R.string.OpexgramAiApiKey), OpexgramConfig.aiApiKey, true, val -> {
+                showInputDialog(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiApiKey), OpexgramConfig.aiApiKey, true, val -> {
                     OpexgramConfig.setString(OpexgramConfig.KEY_AI_API_KEY, val);
                     listView.adapter.update(true);
                 });
                 return;
             case ID_AI_MODEL:
-                showInputDialog(getString(R.string.OpexgramAiModel), OpexgramConfig.aiModel, false, val -> {
+                showInputDialog(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiModel), OpexgramConfig.aiModel, false, val -> {
                     OpexgramConfig.setString(OpexgramConfig.KEY_AI_MODEL, val);
                     listView.adapter.update(true);
                 });
                 return;
             case ID_AI_TEST:
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramAiTesting)).show();
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiTesting)).show();
                 OpexgramAiClient.testConnection((resp, err) -> {
                     if (err == null) {
-                        BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramAiTestOk) + ": " + resp).show();
+                        BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiTestOk) + ": " + resp).show();
                     } else {
                         BulletinFactory.of(this).createSimpleBulletin(R.raw.error, err).show();
                     }
@@ -390,7 +390,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_ASR_LOCAL: OpexgramConfig.setBool(OpexgramConfig.KEY_ASR_LOCAL, !OpexgramConfig.asrLocal); break;
             case ID_BACKUP_COPY:
                 AndroidUtilities.addToClipboard(OpexgramConfig.exportToJson());
-                BulletinFactory.of(this).createCopyBulletin(getString(R.string.OpexgramBackupCopied)).show();
+                BulletinFactory.of(this).createCopyBulletin(com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupCopied)).show();
                 return;
             case ID_BACKUP_RESTORE:
                 restoreFromClipboard();
@@ -398,7 +398,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_RESET_ALL:
                 OpexgramConfig.resetDefaults();
                 OpexgramThemeHelper.applyBubbleRadius(17);
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramResetDone)).show();
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramResetDone)).show();
                 break;
             default:
                 return;
@@ -415,15 +415,15 @@ public class OpexgramCategoryActivity extends UniversalFragment {
         if (ctx == null) return;
         ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
         if (cm == null || !cm.hasPrimaryClip()) {
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, getString(R.string.OpexgramBackupInvalid)).show();
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupInvalid)).show();
             return;
         }
         ClipData clip = cm.getPrimaryClip();
         CharSequence text = (clip != null && clip.getItemCount() > 0) ? clip.getItemAt(0).coerceToText(ctx) : null;
         if (text != null && OpexgramConfig.importFromJson(text.toString())) {
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramBackupRestored)).show();
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupRestored)).show();
         } else {
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, getString(R.string.OpexgramBackupInvalid)).show();
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, com.opexgram.OpexgramStrings.get(R.string.OpexgramBackupInvalid)).show();
         }
     }
 

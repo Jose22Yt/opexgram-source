@@ -41,7 +41,7 @@ public final class OpexgramChatHelper {
         if (fragment == null || fragment.getParentActivity() == null) return;
         Context ctx = fragment.getParentActivity();
         EditText editText = new EditText(ctx);
-        editText.setHint(getString(R.string.OpexgramAiAsk));
+        editText.setHint(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk));
         editText.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         editText.setHintTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
 
@@ -51,13 +51,13 @@ public final class OpexgramChatHelper {
         container.addView(editText);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(ctx);
-        builder.setTitle(getString(R.string.OpexgramAiAsk));
+        builder.setTitle(com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk));
         builder.setView(container);
         builder.setPositiveButton(getString(R.string.Send), (d, w) -> {
             String q = editText.getText().toString().trim();
             if (TextUtils.isEmpty(q)) return;
-            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramAiAsk) + "…").show();
-            OpexgramAiClient.ask(q, (response, error) -> showAiResultDialog(fragment, getString(R.string.OpexgramAiAsk), response, error, insertCallback));
+            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk) + "…").show();
+            OpexgramAiClient.ask(q, (response, error) -> showAiResultDialog(fragment, com.opexgram.OpexgramStrings.get(R.string.OpexgramAiAsk), response, error, insertCallback));
         });
         builder.setNegativeButton(getString(R.string.Cancel), null);
         fragment.showDialog(builder.create());
@@ -92,7 +92,7 @@ public final class OpexgramChatHelper {
             return;
         }
         File photoFile = FileLoader.getInstance(currentAccount).getPathToMessage(message.messageOwner);
-        final String title = getString(R.string.OpexgramAiImage);
+        final String title = com.opexgram.OpexgramStrings.get(R.string.OpexgramAiImage);
         BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, title + "…").show();
         OpexgramAiClient.analyzeImage(photoFile, null, (response, error) -> showAiResultDialog(fragment, title, response, error, null));
     }
@@ -122,7 +122,7 @@ public final class OpexgramChatHelper {
         if (fragment == null || fragment.getParentActivity() == null) {
             return;
         }
-        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramExportingChat)).show();
+        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramExportingChat)).show();
 
         List<ChatExportService.ExportMessage> exportList = new ArrayList<>();
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
@@ -145,7 +145,7 @@ public final class OpexgramChatHelper {
                 if (err != null || outFile == null) {
                     BulletinFactory.of(fragment).createSimpleBulletin(R.raw.error, err != null ? err.getMessage() : "Export failed").show();
                 } else {
-                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramExportDone) + ": " + outFile.getName()).show();
+                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, com.opexgram.OpexgramStrings.get(R.string.OpexgramExportDone) + ": " + outFile.getName()).show();
                 }
             })
         );

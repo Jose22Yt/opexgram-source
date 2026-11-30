@@ -795,7 +795,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        items.add(SettingCell.Factory.of(1000, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.opexgram_logo, getString(R.string.OpexgramSettings), getString(R.string.OpexgramSettingsInfo)));
+        items.add(SettingCell.Factory.of(1000, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.opexgram_logo, com.opexgram.OpexgramStrings.get(R.string.OpexgramSettings), com.opexgram.OpexgramStrings.get(R.string.OpexgramSettingsInfo)));
         items.add(UItem.asShadow(null));
 
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));

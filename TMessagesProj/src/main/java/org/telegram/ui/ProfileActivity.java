@@ -13699,7 +13699,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         String val = showId && est != null ? ("ID: " + userId + " · " + est)
                                 : (showId ? ("ID: " + userId) : (est != null ? est : ""));
                         if (!val.isEmpty()) {
-                            detailCell.setTextAndValue(val, LocaleController.getString(R.string.OpexgramAccountAgeLabel), false);
+                            detailCell.setTextAndValue(val, com.opexgram.OpexgramStrings.get(R.string.OpexgramAccountAgeLabel), false);
                         }
                     } else if (position == phoneRow) {
                         String text;
