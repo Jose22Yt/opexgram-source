@@ -13693,9 +13693,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             containsGift = !myProfile && today && !getMessagesController().premiumPurchaseBlocked();
                         }
                     } else if (position == accountAgeRow) {
-                        String est = com.opexgram.AccountAgeHelper.estimateRegistrationDate(userId);
-                        if (est != null) {
-                            detailCell.setTextAndValue(est, LocaleController.getString(R.string.OpexgramAccountAgeLabel), false);
+                        boolean showId = com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_SHOW_USER_ID, true);
+                        boolean showAge = com.opexgram.OpexgramConfig.showAccountAge;
+                        String est = showAge ? com.opexgram.AccountAgeHelper.estimateRegistrationDate(userId) : null;
+                        String val = showId && est != null ? ("ID: " + userId + " · " + est)
+                                : (showId ? ("ID: " + userId) : (est != null ? est : ""));
+                        if (!val.isEmpty()) {
+                            detailCell.setTextAndValue(val, LocaleController.getString(R.string.OpexgramAccountAgeLabel), false);
                         }
                     } else if (position == phoneRow) {
                         String text;

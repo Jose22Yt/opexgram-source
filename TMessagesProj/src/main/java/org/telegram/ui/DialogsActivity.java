@@ -3449,13 +3449,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 // a new drawable (also when the view is recreated after a theme switch made elsewhere): remember its tint, the
                 // theme hook only recolors when the color differs from the last one applied
                 logoDrawable.setColorFilter(lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
-                SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
-                ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                actionBar.setTitle(ssb, statusDrawable);
+                int opexTitleStyle = com.opexgram.OpexgramConfig.getInt(com.opexgram.OpexgramConfig.KEY_HEADER_TITLE_STYLE, 0);
+                if (opexTitleStyle == 4) {
+                    SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
+                    ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    actionBar.setTitle(ssb, statusDrawable);
+                } else {
+                    TLRPC.User me = UserConfig.getInstance(currentAccount).getCurrentUser();
+                    String headerTitle = getString(R.string.AppName);
+                    if (opexTitleStyle == 1 && me != null) {
+                        headerTitle = UserObject.getFirstName(me);
+                    } else if (opexTitleStyle == 2 && me != null && !TextUtils.isEmpty(UserObject.getPublicUsername(me))) {
+                        headerTitle = "@" + UserObject.getPublicUsername(me);
+                    } else if (opexTitleStyle == 3) {
+                        headerTitle = getString(R.string.Chats);
+                    }
+                    actionBar.setTitle(headerTitle, statusDrawable);
+                }
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {
-                actionBar.setSupportsHolidayImage(true);
+                actionBar.setSupportsHolidayImage(com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_HEADER_HOLIDAYS, true));
             }
         }
         //if (!onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) {

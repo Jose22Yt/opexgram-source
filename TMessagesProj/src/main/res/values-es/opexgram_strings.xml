@@ -130,4 +130,8 @@
     <string name="OpexgramExportChat">Exportar chat (HTML)</string>
     <string name="OpexgramExportingChat">Exportando chat a HTML…</string>
     <string name="OpexgramExportDone">Chat exportado</string>
+    <string name="OpexgramBubbleRadius">Redondeo de burbujas en chat</string>
+    <string name="OpexgramHeaderTitleStyle">Título en pantalla principal</string>
+    <string name="OpexgramHideGiftButton">Ocultar botón de regalo en chat</string>
+    <string name="OpexgramShowUserId">Mostrar ID de usuario en perfiles</string>
 </resources>

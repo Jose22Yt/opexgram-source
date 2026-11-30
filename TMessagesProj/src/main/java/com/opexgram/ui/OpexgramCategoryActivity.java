@@ -18,6 +18,7 @@ import com.opexgram.ai.OpexgramAiClient;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
@@ -44,6 +45,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
 
     // General IDs
     private static final int ID_SHOW_ACCOUNT_AGE = 101;
+    private static final int ID_SHOW_USER_ID = 103;
     private static final int ID_HIDE_STORIES = 102;
     private static final int ID_HAPTICS = 104;
     private static final int ID_HAPTICS_CONTROLS = 105;
@@ -53,13 +55,17 @@ public class OpexgramCategoryActivity extends UniversalFragment {
     private static final int ID_MONET_DARK = 202;
     private static final int ID_MONET_LIGHT = 203;
     private static final int ID_MONET_BLACK = 204;
-    private static final int ID_AVATAR_SHAPE = 212;
+    private static final int ID_AVATAR_SHAPE_KIND = 212;
+    private static final int ID_BUBBLE_RADIUS = 214;
     private static final int ID_SHADERS_FX = 219;
+    private static final int ID_HEADER_TITLE_STYLE = 223;
+    private static final int ID_HEADER_HOLIDAYS = 224;
     private static final int ID_FOLDER_COUNTERS = 225;
     private static final int ID_HIDE_ALL_CHATS = 226;
 
     // Chats IDs
     private static final int ID_QUOTE_ANON = 303;
+    private static final int ID_HIDE_GIFT_BUTTON = 304;
 
     // Media IDs
     private static final int ID_DISABLE_AUTOPLAY = 401;
@@ -82,6 +88,8 @@ public class OpexgramCategoryActivity extends UniversalFragment {
     private static final int ID_BACKUP_COPY = 601;
     private static final int ID_BACKUP_RESTORE = 602;
     private static final int ID_RESET_ALL = 603;
+
+    private static final int[] BUBBLE_RADII = {8, 12, 17, 24};
 
     public OpexgramCategoryActivity(int category) {
         this.category = category;
@@ -131,6 +139,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case CATEGORY_GENERAL:
                 items.add(UItem.asHeader(getString(R.string.OpexgramGeneralHeader)));
                 items.add(UItem.asCheck(ID_SHOW_ACCOUNT_AGE, getString(R.string.OpexgramShowAccountAge)).setChecked(OpexgramConfig.showAccountAge));
+                items.add(UItem.asCheck(ID_SHOW_USER_ID, getString(R.string.OpexgramShowUserId)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_SHOW_USER_ID, true)));
                 items.add(UItem.asCheck(ID_HIDE_STORIES, getString(R.string.OpexgramHideStories)).setChecked(OpexgramConfig.hideStories));
                 items.add(UItem.asShadow(getString(R.string.OpexgramShowAccountAgeInfo)));
 
@@ -141,6 +150,11 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 break;
 
             case CATEGORY_APPEARANCE:
+                String[] avatarShapes = {"Circle", "Squircle", "Rounded", "Square"};
+                int aIdx = Math.max(0, Math.min(3, OpexgramConfig.getInt(OpexgramConfig.KEY_AVATAR_SHAPE_KIND, 1)));
+                String[] titleStyles = {"Opexgram", "Name", "@Username", "Chats", "Logo"};
+                int tIdx = Math.max(0, Math.min(4, OpexgramConfig.getInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, 0)));
+
                 items.add(UItem.asHeader(getString(R.string.OpexgramAppearanceHeader)));
                 items.add(UItem.asCheck(ID_MONET_THEME, getString(R.string.OpexgramMonetTheme)).setChecked(OpexgramConfig.monetTheme));
                 items.add(UItem.asButton(ID_MONET_DARK, getString(R.string.OpexgramMonetApplyDark)));
@@ -149,11 +163,14 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 items.add(UItem.asShadow(getString(R.string.OpexgramMonetThemeInfo)));
 
                 items.add(UItem.asHeader(getString(R.string.OpexgramShapeHeader)));
-                items.add(UItem.asCheck(ID_AVATAR_SHAPE, getString(R.string.OpexgramAvatarShape)).setChecked(OpexgramConfig.avatarShape));
+                items.add(UItem.asButton(ID_AVATAR_SHAPE_KIND, getString(R.string.OpexgramAvatarShape), avatarShapes[aIdx]));
+                items.add(UItem.asButton(ID_BUBBLE_RADIUS, getString(R.string.OpexgramBubbleRadius), SharedConfig.bubbleRadius + " dp"));
                 items.add(UItem.asCheck(ID_SHADERS_FX, getString(R.string.OpexgramShadersFx)).setChecked(OpexgramConfig.shadersFx));
                 items.add(UItem.asShadow(null));
 
                 items.add(UItem.asHeader(getString(R.string.OpexgramScreensHeader)));
+                items.add(UItem.asButton(ID_HEADER_TITLE_STYLE, getString(R.string.OpexgramHeaderTitleStyle), titleStyles[tIdx]));
+                items.add(UItem.asCheck(ID_HEADER_HOLIDAYS, getString(R.string.OpexgramHeaderHolidays)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HEADER_HOLIDAYS, true)));
                 items.add(UItem.asCheck(ID_FOLDER_COUNTERS, getString(R.string.OpexgramFolderCounters)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_FOLDER_COUNTERS, true)));
                 items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, getString(R.string.OpexgramHideAllChatsFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_ALL_CHATS_FOLDER, false)));
                 items.add(UItem.asShadow(null));
@@ -162,6 +179,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case CATEGORY_CHATS:
                 items.add(UItem.asHeader(getString(R.string.OpexgramChatsHeader)));
                 items.add(UItem.asCheck(ID_QUOTE_ANON, getString(R.string.OpexgramQuoteAnonymity)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_QUOTE_ANONYMITY, false)));
+                items.add(UItem.asCheck(ID_HIDE_GIFT_BUTTON, getString(R.string.OpexgramHideGiftButton)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_GIFT_BUTTON, false)));
                 items.add(UItem.asShadow(getString(R.string.OpexgramExportChat)));
                 break;
 
@@ -212,6 +230,9 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_SHOW_ACCOUNT_AGE:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_SHOW_ACCOUNT_AGE, !OpexgramConfig.showAccountAge);
                 break;
+            case ID_SHOW_USER_ID:
+                toggle(OpexgramConfig.KEY_SHOW_USER_ID, true);
+                break;
             case ID_HIDE_STORIES:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_HIDE_STORIES, !OpexgramConfig.hideStories);
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesEnabledUpdate);
@@ -243,12 +264,34 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramMonetApplied)).show();
                 }
                 return;
-            case ID_AVATAR_SHAPE:
-                OpexgramConfig.setBool(OpexgramConfig.KEY_AVATAR_SHAPE, !OpexgramConfig.avatarShape);
+            case ID_AVATAR_SHAPE_KIND: {
+                int nextKind = (OpexgramConfig.getInt(OpexgramConfig.KEY_AVATAR_SHAPE_KIND, 1) + 1) % 4;
+                OpexgramConfig.setInt(OpexgramConfig.KEY_AVATAR_SHAPE_KIND, nextKind);
+                OpexgramConfig.setBool(OpexgramConfig.KEY_AVATAR_SHAPE, nextKind != 0);
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.updateInterfaces, 0);
                 break;
+            }
+            case ID_BUBBLE_RADIUS: {
+                int cur = SharedConfig.bubbleRadius;
+                int next = BUBBLE_RADII[0];
+                for (int i = 0; i < BUBBLE_RADII.length; i++) {
+                    if (BUBBLE_RADII[i] > cur) {
+                        next = BUBBLE_RADII[i];
+                        break;
+                    }
+                }
+                OpexgramThemeHelper.applyBubbleRadius(next);
+                break;
+            }
             case ID_SHADERS_FX:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_SHADERS_FX, !OpexgramConfig.shadersFx);
+                break;
+            case ID_HEADER_TITLE_STYLE:
+                OpexgramConfig.setInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, (OpexgramConfig.getInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, 0) + 1) % 5);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
+                break;
+            case ID_HEADER_HOLIDAYS:
+                toggle(OpexgramConfig.KEY_HEADER_HOLIDAYS, true);
                 break;
             case ID_FOLDER_COUNTERS:
                 toggle(OpexgramConfig.KEY_FOLDER_COUNTERS, true);
@@ -260,6 +303,9 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 break;
             case ID_QUOTE_ANON:
                 toggle(OpexgramConfig.KEY_QUOTE_ANONYMITY, false);
+                break;
+            case ID_HIDE_GIFT_BUTTON:
+                toggle(OpexgramConfig.KEY_HIDE_GIFT_BUTTON, false);
                 break;
             case ID_DISABLE_AUTOPLAY:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_DISABLE_AUTOPLAY, !OpexgramConfig.disableAutoplay);
@@ -313,6 +359,7 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 break;
             case ID_RESET_ALL:
                 OpexgramConfig.resetDefaults();
+                OpexgramThemeHelper.applyBubbleRadius(17);
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.OpexgramResetDone)).show();
                 break;
             default:

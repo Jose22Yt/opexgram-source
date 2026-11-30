@@ -3,6 +3,8 @@ package com.opexgram;
 import android.content.Context;
 
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 
 import java.io.File;
@@ -10,7 +12,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /**
- * Helper for applying OpexGram's bundled Monet themes and custom avatar rounding.
+ * Helper for applying OpexGram's bundled Monet themes, 4 avatar shapes, and live chat bubble rounding.
  */
 public final class OpexgramThemeHelper {
 
@@ -18,11 +20,14 @@ public final class OpexgramThemeHelper {
     public static final String MONET_DARK = "monet_dark.attheme";
     public static final String MONET_BLACK = "monet_black.attheme";
 
+    // Avatar shapes: 0=Circle, 1=Squircle, 2=Rounded Square, 3=Sharp Square
+    public static final int AVATAR_CIRCLE = 0;
+    public static final int AVATAR_SQUIRCLE = 1;
+    public static final int AVATAR_ROUNDED = 2;
+    public static final int AVATAR_SHARP = 3;
+
     private OpexgramThemeHelper() {}
 
-    /**
-     * Copies a bundled .attheme asset to cache and applies it using Telegram's Theme engine.
-     */
     public static boolean applyBundledMonetTheme(String assetFileName, String displayName) {
         Context ctx = ApplicationLoader.applicationContext;
         if (ctx == null) {
@@ -47,9 +52,6 @@ public final class OpexgramThemeHelper {
         }
     }
 
-    /**
-     * Applies the appropriate Monet theme matching the current dark/light mode.
-     */
     public static boolean applyAutoMonetTheme() {
         if (Theme.isCurrentThemeDark()) {
             return applyBundledMonetTheme(MONET_DARK, "OpexGram Monet Dark");
@@ -59,13 +61,30 @@ public final class OpexgramThemeHelper {
     }
 
     /**
-     * Computes custom squircle/rounded avatar corner radius in pixels when enabled.
+     * Computes live avatar corner radius in pixels based on selected OpexGram avatar shape.
      */
     public static int getAvatarCornerRadiusPx(int sizePx) {
         OpexgramConfig.ensureLoaded();
-        if (!OpexgramConfig.avatarShape) {
-            return sizePx / 2;
+        int kind = OpexgramConfig.getInt(OpexgramConfig.KEY_AVATAR_SHAPE_KIND, OpexgramConfig.avatarShape ? AVATAR_SQUIRCLE : AVATAR_CIRCLE);
+        switch (kind) {
+            case AVATAR_SQUIRCLE:
+                return Math.max(1, (int) (sizePx * 0.32f));
+            case AVATAR_ROUNDED:
+                return Math.max(1, (int) (sizePx * 0.20f));
+            case AVATAR_SHARP:
+                return Math.max(1, (int) (sizePx * 0.08f));
+            case AVATAR_CIRCLE:
+            default:
+                return sizePx / 2;
         }
-        return Math.max(1, (int) (sizePx * 0.32f));
+    }
+
+    /**
+     * Updates Telegram's live chat bubble corner radius (dp) immediately.
+     */
+    public static void applyBubbleRadius(int dpRadius) {
+        SharedConfig.bubbleRadius = dpRadius;
+        MessagesController.getGlobalMainSettings().edit().putInt("bubbleRadius", dpRadius).apply();
+        Theme.applyCommonTheme();
     }
 }

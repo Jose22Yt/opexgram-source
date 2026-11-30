@@ -4986,7 +4986,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
 
     private void createGiftButton() {
-        if (giftButton != null || parentFragment == null) {
+        if (giftButton != null || parentFragment == null || com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_HIDE_GIFT_BUTTON, false)) {
             return;
         }
 

@@ -19,7 +19,11 @@ public final class OpexgramConfig {
 
     // General
     public static final String KEY_SHOW_ACCOUNT_AGE = "show_account_age";
+    public static final String KEY_SHOW_USER_ID = "show_user_id";
     public static final String KEY_HIDE_STORIES = "hide_stories";
+    public static final String KEY_HIDE_GIFT_BUTTON = "hide_gift_button";
+    public static final String KEY_HEADER_TITLE_STYLE = "header_title_style"; // 0=Opexgram, 1=FirstName, 2=@Username, 3=Chats, 4=TelegramLogo
+    public static final String KEY_AVATAR_SHAPE_KIND = "avatar_shape_kind";   // 0=Circle, 1=Squircle, 2=Rounded, 3=Sharp
     public static final String KEY_HAPTICS = "custom_haptics";
     public static final String KEY_HAPTICS_CONTROLS = "haptics_controls";
     public static final String KEY_HAPTICS_INPUT = "haptics_input";
