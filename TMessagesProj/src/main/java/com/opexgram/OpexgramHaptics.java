@@ -23,7 +23,7 @@ public final class OpexgramHaptics {
 
     public static void perform(View view, int style) {
         OpexgramConfig.ensureLoaded();
-        if (!OpexgramConfig.customHaptics) {
+        if (!OpexgramConfig.customHaptics || !OpexgramConfig.getBool(OpexgramConfig.KEY_HAPTICS_CONTROLS, true)) {
             if (view != null) {
                 view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             }

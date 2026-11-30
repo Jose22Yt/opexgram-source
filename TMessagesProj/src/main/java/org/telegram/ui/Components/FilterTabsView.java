@@ -140,7 +140,7 @@ public class FilterTabsView extends FrameLayout {
             int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));
             int c;
             if (store) {
-                c = delegate.getTabCounter(id);
+                c = com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_FOLDER_COUNTERS, true) ? delegate.getTabCounter(id) : 0;
                 if (c < 0) {
                     c = 0;
                 }

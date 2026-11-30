@@ -2745,7 +2745,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     }
                     req.random_id = randomIds;
                     req.id = ids;
-                    req.drop_author = forwardFromMyName;
+                    req.drop_author = forwardFromMyName || com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_QUOTE_ANONYMITY, false);
                     req.drop_media_captions = hideCaption;
                     req.with_my_score = messages.size() == 1 && messages.get(0).messageOwner.with_my_score;
                     req.from_ephemeral = fwdEphemeral;
