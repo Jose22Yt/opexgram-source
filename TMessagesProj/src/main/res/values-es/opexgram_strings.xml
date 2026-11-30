@@ -1,49 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="OpexgramSettings">Ajustes de Opexgram</string>
-    <string name="OpexgramSettingsInfo">Apariencia, IA, chats, hápticos y herramientas</string>
-    <string name="OpexgramAppearanceHeader">Apariencia y Material You</string>
+    <string name="OpexgramSettingsInfo">Apariencia, chats, medios, IA, hápticos y herramientas</string>
+    <string name="OpexgramCategories">Categorías</string>
+    <string name="OpexgramLinks">Enlaces</string>
+
+    <!-- 6 Main Categories -->
+    <string name="OpexgramCategoryGeneral">General</string>
+    <string name="OpexgramCategoryAppearance">Apariencia</string>
+    <string name="OpexgramCategoryChats">Chats</string>
+    <string name="OpexgramCategoryMedia">Medios y cámara</string>
+    <string name="OpexgramCategoryAi">Opexgram IA</string>
+    <string name="OpexgramOther">Otros y respaldo</string>
+
+    <!-- Links -->
+    <string name="OpexgramChannel">Canal de Opexgram</string>
+    <string name="OpexgramChannelValue">@opexgram</string>
+    <string name="OpexgramForum">Comunidad Opexgram</string>
+    <string name="OpexgramForumValue">@opexgramforum</string>
+    <string name="OpexgramSourceRepo">Repositorio fuente</string>
+    <string name="OpexgramSourceRepoValue">GitHub</string>
+
+    <!-- General & Haptics -->
+    <string name="OpexgramGeneralHeader">General y perfil</string>
+    <string name="OpexgramShowAccountAge">Mostrar antigüedad de cuenta</string>
+    <string name="OpexgramShowAccountAgeInfo">Estima la fecha de registro en perfiles de usuario</string>
+    <string name="OpexgramHideStories">Ocultar barra de historias</string>
+    <string name="OpexgramBotTokenLogin">Herramientas de login por Bot Token</string>
+    <string name="OpexgramHapticsHeader">Hápticos de Opexgram</string>
+    <string name="OpexgramHaptics">Activar hápticos personalizados</string>
+    <string name="OpexgramHapticsInfo">Respuesta táctil con control de amplitud por grupos</string>
+    <string name="OpexgramHapticsControls">Hápticos en controles</string>
+    <string name="OpexgramHapticsInput">Hápticos en teclado y entrada</string>
+    <string name="OpexgramHapticsMessages">Hápticos en mensajes</string>
+    <string name="OpexgramHapticsNavigation">Hápticos en navegación</string>
+
+    <!-- Appearance -->
+    <string name="OpexgramAppearanceHeader">Material Design 3 y Monet</string>
     <string name="OpexgramMonetTheme">Tema dinámico Monet</string>
     <string name="OpexgramMonetThemeInfo">Adapta los colores de la interfaz a tu fondo de pantalla</string>
     <string name="OpexgramMonetApplyDark">Aplicar tema Monet Oscuro</string>
     <string name="OpexgramMonetApplyLight">Aplicar tema Monet Claro</string>
     <string name="OpexgramMonetApplyBlack">Aplicar tema Monet AMOLED Negro</string>
     <string name="OpexgramMonetApplied">Tema Monet aplicado</string>
+    <string name="OpexgramMd3AppBar">Barra superior Material 3</string>
+    <string name="OpexgramMd3Containers">Contenedores Material 3</string>
+    <string name="OpexgramMd3Controls">Controles Material 3</string>
+    <string name="OpexgramMd3ChatList">Lista de chats Material 3</string>
+    <string name="OpexgramMd3ProfileTabs">Pestañas de perfil Material 3</string>
+    <string name="OpexgramMd3Search">Barra de búsqueda Material 3</string>
+    <string name="OpexgramPredictiveBack">Gesto de retroceso predictivo</string>
+
+    <string name="OpexgramShapeHeader">Formas, redondeo y cristal</string>
     <string name="OpexgramAvatarShape">Formas de avatar personalizadas</string>
-    <string name="OpexgramAvatarShapeInfo">Usa avatares redondeados/squircle en los chats</string>
-    <string name="OpexgramUiRounding">Bordes redondeados mejorados</string>
-    <string name="OpexgramShadersFx">Shaders y efectos visuales</string>
-    <string name="OpexgramShadersFxInfo">Activa los efectos visuales Aurora, Glow y Portal</string>
+    <string name="OpexgramAvatarShapeEverywhere">Aplicar formas de avatar en todo</string>
+    <string name="OpexgramUiRounding">Redondeo mejorado de interfaz</string>
+    <string name="OpexgramBubbleTails">Colas en burbujas de mensaje</string>
+    <string name="OpexgramPopupGlass">Desenfoque cristal en popups</string>
+    <string name="OpexgramGlassMessages">Mensajes estilo cristal</string>
+    <string name="OpexgramChatEdgeBlur">Desenfoque en bordes del chat</string>
+    <string name="OpexgramShadersFx">Shaders visuales (Aurora / Glow / Portal)</string>
+    <string name="OpexgramTextAnimation">Animación de aparición de texto</string>
+    <string name="OpexgramSliderStyle">Estilo de deslizadores</string>
+    <string name="OpexgramIconColorMode">Colores de íconos en Ajustes</string>
 
-    <string name="OpexgramChatsHeader">Chats y mensajes</string>
-    <string name="OpexgramShowAccountAge">Mostrar antigüedad de cuenta</string>
-    <string name="OpexgramShowAccountAgeInfo">Estima la fecha de registro en perfiles de usuario</string>
-    <string name="OpexgramSwipeSave">Deslizar para guardar / reintentar</string>
-    <string name="OpexgramSwipeSaveInfo">Acciones rápidas por gesto en mensajes</string>
-    <string name="OpexgramHideStories">Ocultar barra de historias</string>
+    <string name="OpexgramScreensHeader">Encabezado y carpetas</string>
+    <string name="OpexgramCenteredTitle">Centrar título en Chats</string>
+    <string name="OpexgramHeaderHolidays">Efectos festivos (Nieve / Gorro)</string>
+    <string name="OpexgramFolderCounters">Contadores de no leídos en carpetas</string>
+    <string name="OpexgramHideAllChatsFolder">Ocultar carpeta Todos los chats</string>
+    <string name="OpexgramRememberLastFolder">Recordar última carpeta abierta</string>
+    <string name="OpexgramFolderSwipe">Física de deslizamiento entre carpetas</string>
+
+    <!-- Chats -->
+    <string name="OpexgramChatsHeader">Enfoque, citas y gestos</string>
+    <string name="OpexgramMessageFocusBlur">Desenfoque al enfocar mensaje</string>
+    <string name="OpexgramMessageFocusStyle">Estilo de menú de mensaje</string>
+    <string name="OpexgramQuoteAnonymity">Citas reenviadas anónimas</string>
+    <string name="OpexgramQuoteHideAvatars">Ocultar avatares en citas</string>
+    <string name="OpexgramQuoteHideNames">Ocultar nombres en citas</string>
+    <string name="OpexgramQuickReactions">Reacciones rápidas personalizadas</string>
+    <string name="OpexgramBigReactions">Reacciones grandes</string>
+    <string name="OpexgramSwipeSave">Gestos swipe (Guardar / Reintentar)</string>
+    <string name="OpexgramSwipeCompact">Íconos de swipe compactos</string>
+
+    <!-- Media & Camera -->
+    <string name="OpexgramMediaHeader">Reproducción, cámara y letras</string>
     <string name="OpexgramDisableAutoplay">Desactivar reproducción automática</string>
+    <string name="OpexgramCameraEnhancements">Mejoras de cámara (Bitrate / FPS)</string>
+    <string name="OpexgramCameraDual">Modo cámara dual</string>
+    <string name="OpexgramCameraEis">Estabilización de video (EIS)</string>
+    <string name="OpexgramLyricsEnabled">Mostrar letras de canciones</string>
+    <string name="OpexgramLyricsMiniPlayer">Letras en el mini-reproductor</string>
+    <string name="OpexgramMaterialMediaLoader">Cargador multimedia Material Wave</string>
 
-    <string name="OpexgramAiHeader">Opexgram IA y voz</string>
+    <!-- AI -->
+    <string name="OpexgramAiHeader">Proveedor y conexión</string>
     <string name="OpexgramAiEnabled">Activar Opexgram IA</string>
     <string name="OpexgramAiEnabledInfo">Preguntar, resumir, verificar hechos y analizar imágenes</string>
+    <string name="OpexgramAiProvider">Proveedor de IA</string>
     <string name="OpexgramAiEndpoint">Endpoint de API IA</string>
     <string name="OpexgramAiApiKey">Clave API de IA</string>
     <string name="OpexgramAiModel">Modelo de IA</string>
     <string name="OpexgramAiTest">Probar conexión IA</string>
     <string name="OpexgramAiTesting">Probando conexión IA…</string>
     <string name="OpexgramAiTestOk">Conexión IA correcta</string>
+    <string name="OpexgramAiFeaturesHeader">Funciones de IA y voz</string>
+    <string name="OpexgramAiAsk">Preguntar a la IA en chats</string>
+    <string name="OpexgramAiSummary">Resumen de mensajes y chats (TL;DR)</string>
+    <string name="OpexgramAiFactCheck">Verificación de hechos (Fact-Check)</string>
+    <string name="OpexgramAiWebSearch">Búsqueda web en Fact-Check</string>
+    <string name="OpexgramAiImage">Análisis de imágenes con IA</string>
     <string name="OpexgramAsrLocal">Transcripción de voz local (Sherpa-ONNX)</string>
-    <string name="OpexgramAsrLocalInfo">Transcribe notas de voz sin conexión en el dispositivo</string>
+    <string name="OpexgramAiIncomingTranscript">Transcripción automática entrante</string>
+    <string name="OpexgramAiGlowFx">Efectos visuales Glow IA</string>
+    <string name="OpexgramAiGlowStyle">Estilo de Glow IA</string>
 
-    <string name="OpexgramToolsHeader">Hápticos, respaldo e información</string>
-    <string name="OpexgramHaptics">Hápticos personalizados de Opexgram</string>
-    <string name="OpexgramHapticsInfo">Respuesta táctil con control de amplitud</string>
+    <!-- Other & Backup -->
+    <string name="OpexgramToolsHeader">Respaldo, restauración y créditos</string>
     <string name="OpexgramBackupCopy">Copiar respaldo de ajustes (JSON)</string>
     <string name="OpexgramBackupCopied">Ajustes de Opexgram copiados al portapapeles</string>
     <string name="OpexgramBackupRestore">Restaurar ajustes desde portapapeles</string>
     <string name="OpexgramBackupRestored">Ajustes de Opexgram restaurados</string>
     <string name="OpexgramBackupInvalid">El portapapeles no contiene un JSON válido de Opexgram</string>
-    <string name="OpexgramResetSettings">Restablecer ajustes de Opexgram</string>
+    <string name="OpexgramResetSettings">Restablecer todos los ajustes de Opexgram</string>
     <string name="OpexgramResetDone">Ajustes de Opexgram restablecidos por defecto</string>
     <string name="OpexgramCreditsInfo">Opexgram sobre base Telegram 13.3.1. Algunas funciones inspiradas en exteraGram.</string>
     <string name="OpexgramAccountAgeLabel">Registro estimado</string>
