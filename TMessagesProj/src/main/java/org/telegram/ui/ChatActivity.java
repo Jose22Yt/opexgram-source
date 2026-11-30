@@ -1275,6 +1275,9 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_VIEW_REPLIES_OR_THREAD = 27;
     public final static int OPTION_STATISTICS = 28;
     public final static int OPTION_TRANSLATE = 29;
+    public final static int OPTION_OPEXGRAM_AI_SUMMARY = 9101;
+    public final static int OPTION_OPEXGRAM_AI_FACTCHECK = 9102;
+    private final static int opexgram_export_chat = 9103;
     public final static int OPTION_TRANSCRIBE = 30;
     public final static int OPTION_HIDE_SPONSORED_MESSAGE = 31;
     public final static int OPTION_VIEW_IN_TOPIC = 32;
@@ -3861,6 +3864,9 @@ public class ChatActivity extends BaseFragment implements
                         return;
                     }
                     showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, themeDelegate).create());
+                } else if (id == opexgram_export_chat) {
+                    String title = currentChat != null ? currentChat.title : (currentUser != null ? UserObject.getUserName(currentUser) : "OpexGram_Chat");
+                    com.opexgram.ui.OpexgramChatHelper.exportLoadedMessages(ChatActivity.this, title, messages);
                 } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;
@@ -4437,6 +4443,7 @@ public class ChatActivity extends BaseFragment implements
             if (!isTopic && !ChatObject.isMonoForum(currentChat)) {
                 clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
+                headerItem.lazilyAddSubItem(opexgram_export_chat, R.drawable.msg_shareout, LocaleController.getString(R.string.OpexgramExportChat));
             }
             boolean addedSettings = false;
             if (!isTopic) {
@@ -34384,6 +34391,12 @@ public class ChatActivity extends BaseFragment implements
         }
         boolean preserveDim = false;
         switch (option) {
+            case OPTION_OPEXGRAM_AI_SUMMARY:
+                com.opexgram.ui.OpexgramChatHelper.runAiOnMessage(this, selectedObject, false);
+                break;
+            case OPTION_OPEXGRAM_AI_FACTCHECK:
+                com.opexgram.ui.OpexgramChatHelper.runAiOnMessage(this, selectedObject, true);
+                break;
             case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;
@@ -46699,6 +46712,19 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.TranslateMessage));
                     options.add(OPTION_TRANSLATE);
                     icons.add(R.drawable.msg_translate);
+                    com.opexgram.OpexgramConfig.ensureLoaded();
+                    if (com.opexgram.OpexgramConfig.aiEnabled) {
+                        if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_SUMMARY, true)) {
+                            items.add(LocaleController.getString(R.string.OpexgramAiSummary));
+                            options.add(OPTION_OPEXGRAM_AI_SUMMARY);
+                            icons.add(R.drawable.opexgram_settings_ai);
+                        }
+                        if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_AI_FACTCHECK, true)) {
+                            items.add(LocaleController.getString(R.string.OpexgramAiFactCheck));
+                            options.add(OPTION_OPEXGRAM_AI_FACTCHECK);
+                            icons.add(R.drawable.opexgram_settings_ai);
+                        }
+                    }
                 }
                 if (message.canEditMessage(currentChat) && message.type != MessageObject.TYPE_POLL || chatMode == MODE_WELCOME_MESSAGES) {
                     items.add(LocaleController.getString(R.string.Edit));

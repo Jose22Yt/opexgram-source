@@ -127,4 +127,7 @@
     <string name="OpexgramResetDone">Opexgram settings restored to defaults</string>
     <string name="OpexgramCreditsInfo">Opexgram on Telegram 13.3.1 base. Some features inspired by exteraGram.</string>
     <string name="OpexgramAccountAgeLabel">Estimated Registration</string>
+    <string name="OpexgramExportChat">Export Chat (HTML)</string>
+    <string name="OpexgramExportingChat">Exporting chat to HTML…</string>
+    <string name="OpexgramExportDone">Chat exported</string>
 </resources>
