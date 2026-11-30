@@ -299,6 +299,9 @@ public class ActionBarPopupWindow extends PopupWindow {
 
         @Keep
         public void setBackAlpha(int value) {
+            if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_POPUP_GLASS, true) && value > 215) {
+                value = 215;
+            }
             if (backAlpha != value) {
                 invalidate();
             }

@@ -3470,6 +3470,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
             if (folderId == 0) {
                 actionBar.setSupportsHolidayImage(com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_HEADER_HOLIDAYS, true));
+                actionBar.setCenterTitleAndGlass(com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_CENTERED_TITLE, false));
             }
         }
         //if (!onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) {
@@ -3575,6 +3576,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         return;
                     }
                     viewPages[1].selectedType = tab.id;
+                    if (com.opexgram.OpexgramConfig.getBool(com.opexgram.OpexgramConfig.KEY_REMEMBER_LAST_FOLDER, true)) {
+                        com.opexgram.OpexgramConfig.setInt("last_folder_tab_id", tab.id);
+                    }
                     viewPages[1].setVisibility(View.VISIBLE);
                     viewPages[1].setTranslationX(viewPages[0].getMeasuredWidth());
                     showScrollbars(false);

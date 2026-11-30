@@ -61,11 +61,14 @@ public class OpexgramCategoryActivity extends UniversalFragment {
     private static final int ID_GLASS_MESSAGES = 216;
     private static final int ID_GLASS_OPACITY = 217;
     private static final int ID_GLASS_BORDER = 218;
+    private static final int ID_POPUP_GLASS = 220;
     private static final int ID_SHADERS_FX = 219;
     private static final int ID_HEADER_TITLE_STYLE = 223;
+    private static final int ID_CENTERED_TITLE = 222;
     private static final int ID_HEADER_HOLIDAYS = 224;
     private static final int ID_FOLDER_COUNTERS = 225;
     private static final int ID_HIDE_ALL_CHATS = 226;
+    private static final int ID_REMEMBER_FOLDER = 227;
 
     // Chats IDs
     private static final int ID_QUOTE_ANON = 303;
@@ -173,14 +176,17 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 items.add(UItem.asCheck(ID_GLASS_MESSAGES, getString(R.string.OpexgramGlassMessages)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_MESSAGES, false)));
                 items.add(UItem.asButton(ID_GLASS_OPACITY, getString(R.string.OpexgramGlassOpacity), OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72) + "%"));
                 items.add(UItem.asCheck(ID_GLASS_BORDER, getString(R.string.OpexgramGlassBorder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_BORDER, true)));
+                items.add(UItem.asCheck(ID_POPUP_GLASS, getString(R.string.OpexgramPopupGlass)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_POPUP_GLASS, true)));
                 items.add(UItem.asCheck(ID_SHADERS_FX, getString(R.string.OpexgramShadersFx)).setChecked(OpexgramConfig.shadersFx));
                 items.add(UItem.asShadow(null));
 
                 items.add(UItem.asHeader(getString(R.string.OpexgramScreensHeader)));
                 items.add(UItem.asButton(ID_HEADER_TITLE_STYLE, getString(R.string.OpexgramHeaderTitleStyle), titleStyles[tIdx]));
+                items.add(UItem.asCheck(ID_CENTERED_TITLE, getString(R.string.OpexgramCenteredTitle)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_CENTERED_TITLE, false)));
                 items.add(UItem.asCheck(ID_HEADER_HOLIDAYS, getString(R.string.OpexgramHeaderHolidays)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HEADER_HOLIDAYS, true)));
                 items.add(UItem.asCheck(ID_FOLDER_COUNTERS, getString(R.string.OpexgramFolderCounters)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_FOLDER_COUNTERS, true)));
                 items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, getString(R.string.OpexgramHideAllChatsFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_HIDE_ALL_CHATS_FOLDER, false)));
+                items.add(UItem.asCheck(ID_REMEMBER_FOLDER, getString(R.string.OpexgramRememberLastFolder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_REMEMBER_LAST_FOLDER, true)));
                 items.add(UItem.asShadow(null));
                 break;
 
@@ -306,12 +312,18 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_GLASS_BORDER:
                 toggle(OpexgramConfig.KEY_GLASS_BORDER, true);
                 break;
+            case ID_POPUP_GLASS:
+                toggle(OpexgramConfig.KEY_POPUP_GLASS, true);
+                break;
             case ID_SHADERS_FX:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_SHADERS_FX, !OpexgramConfig.shadersFx);
                 break;
             case ID_HEADER_TITLE_STYLE:
                 OpexgramConfig.setInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, (OpexgramConfig.getInt(OpexgramConfig.KEY_HEADER_TITLE_STYLE, 0) + 1) % 5);
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
+                break;
+            case ID_CENTERED_TITLE:
+                toggle(OpexgramConfig.KEY_CENTERED_TITLE, false);
                 break;
             case ID_HEADER_HOLIDAYS:
                 toggle(OpexgramConfig.KEY_HEADER_HOLIDAYS, true);
@@ -323,6 +335,9 @@ public class OpexgramCategoryActivity extends UniversalFragment {
             case ID_HIDE_ALL_CHATS:
                 toggle(OpexgramConfig.KEY_HIDE_ALL_CHATS_FOLDER, false);
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogFiltersUpdated);
+                break;
+            case ID_REMEMBER_FOLDER:
+                toggle(OpexgramConfig.KEY_REMEMBER_LAST_FOLDER, true);
                 break;
             case ID_QUOTE_ANON:
                 toggle(OpexgramConfig.KEY_QUOTE_ANONYMITY, false);
