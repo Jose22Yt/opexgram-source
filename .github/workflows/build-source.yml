@@ -62,6 +62,8 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'android' }}
           RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'androidkey' }}
           RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'android' }}
+          TG_APP_ID: ${{ secrets.TG_APP_ID }}
+          TG_APP_HASH: ${{ secrets.TG_APP_HASH }}
         run: |
           chmod +x gradlew
           VARIANT="${{ github.event.inputs.build_type || 'afatDebug' }}"
@@ -69,6 +71,8 @@ jobs:
           echo "Running ./gradlew :TMessagesProj_App:${TASK}"
           ./gradlew ":TMessagesProj_App:${TASK}" \
             -POPEXGRAM_ABI="${{ github.event.inputs.abi || 'arm64-v8a' }}" \
+            -PTG_APP_ID="$TG_APP_ID" \
+            -PTG_APP_HASH="$TG_APP_HASH" \
             -PRELEASE_STORE_PASSWORD="$RELEASE_STORE_PASSWORD" \
             -PRELEASE_KEY_ALIAS="$RELEASE_KEY_ALIAS" \
             -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \

@@ -162,6 +162,10 @@ android {
                 }
             }
         }
+        def tgAppId = (project.hasProperty("TG_APP_ID") && !project.property("TG_APP_ID").toString().trim().isEmpty()) ? project.property("TG_APP_ID").toString().trim() : "4"
+        def tgAppHash = (project.hasProperty("TG_APP_HASH") && !project.property("TG_APP_HASH").toString().trim().isEmpty()) ? project.property("TG_APP_HASH").toString().trim() : "014b35b6184100b085b0d0572f9b5103"
+        buildConfigField "int", "TG_APP_ID", tgAppId
+        buildConfigField "String", "TG_APP_HASH", "\"${tgAppHash}\""
     }
 
     buildTypes {
