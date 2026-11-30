@@ -57,6 +57,10 @@ public class OpexgramCategoryActivity extends UniversalFragment {
     private static final int ID_MONET_BLACK = 204;
     private static final int ID_AVATAR_SHAPE_KIND = 212;
     private static final int ID_BUBBLE_RADIUS = 214;
+    private static final int ID_BUBBLE_TAILS = 215;
+    private static final int ID_GLASS_MESSAGES = 216;
+    private static final int ID_GLASS_OPACITY = 217;
+    private static final int ID_GLASS_BORDER = 218;
     private static final int ID_SHADERS_FX = 219;
     private static final int ID_HEADER_TITLE_STYLE = 223;
     private static final int ID_HEADER_HOLIDAYS = 224;
@@ -165,6 +169,10 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 items.add(UItem.asHeader(getString(R.string.OpexgramShapeHeader)));
                 items.add(UItem.asButton(ID_AVATAR_SHAPE_KIND, getString(R.string.OpexgramAvatarShape), avatarShapes[aIdx]));
                 items.add(UItem.asButton(ID_BUBBLE_RADIUS, getString(R.string.OpexgramBubbleRadius), SharedConfig.bubbleRadius + " dp"));
+                items.add(UItem.asCheck(ID_BUBBLE_TAILS, getString(R.string.OpexgramBubbleTails)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_BUBBLE_TAILS, true)));
+                items.add(UItem.asCheck(ID_GLASS_MESSAGES, getString(R.string.OpexgramGlassMessages)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_MESSAGES, false)));
+                items.add(UItem.asButton(ID_GLASS_OPACITY, getString(R.string.OpexgramGlassOpacity), OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72) + "%"));
+                items.add(UItem.asCheck(ID_GLASS_BORDER, getString(R.string.OpexgramGlassBorder)).setChecked(OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_BORDER, true)));
                 items.add(UItem.asCheck(ID_SHADERS_FX, getString(R.string.OpexgramShadersFx)).setChecked(OpexgramConfig.shadersFx));
                 items.add(UItem.asShadow(null));
 
@@ -283,6 +291,21 @@ public class OpexgramCategoryActivity extends UniversalFragment {
                 OpexgramThemeHelper.applyBubbleRadius(next);
                 break;
             }
+            case ID_BUBBLE_TAILS:
+                toggle(OpexgramConfig.KEY_BUBBLE_TAILS, true);
+                break;
+            case ID_GLASS_MESSAGES:
+                toggle(OpexgramConfig.KEY_GLASS_MESSAGES, false);
+                break;
+            case ID_GLASS_OPACITY: {
+                int curAlpha = OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72);
+                int nextAlpha = curAlpha < 65 ? 72 : (curAlpha < 80 ? 85 : 55);
+                OpexgramConfig.setInt(OpexgramConfig.KEY_GLASS_ALPHA, nextAlpha);
+                break;
+            }
+            case ID_GLASS_BORDER:
+                toggle(OpexgramConfig.KEY_GLASS_BORDER, true);
+                break;
             case ID_SHADERS_FX:
                 OpexgramConfig.setBool(OpexgramConfig.KEY_SHADERS_FX, !OpexgramConfig.shadersFx);
                 break;

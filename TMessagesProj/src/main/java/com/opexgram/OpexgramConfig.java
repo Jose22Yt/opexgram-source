@@ -46,6 +46,8 @@ public final class OpexgramConfig {
     public static final String KEY_BUBBLE_TAILS = "bubble_tails";
     public static final String KEY_POPUP_GLASS = "popup_glass";
     public static final String KEY_GLASS_MESSAGES = "glass_messages";
+    public static final String KEY_GLASS_ALPHA = "glass_alpha";
+    public static final String KEY_GLASS_BORDER = "glass_border";
     public static final String KEY_CHAT_EDGE_BLUR = "chat_edge_blur";
     public static final String KEY_SHADERS_FX = "shaders_fx";
     public static final String KEY_CENTERED_TITLE = "centered_title";

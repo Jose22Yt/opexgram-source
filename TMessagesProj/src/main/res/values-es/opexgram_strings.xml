@@ -134,4 +134,6 @@
     <string name="OpexgramHeaderTitleStyle">Título en pantalla principal</string>
     <string name="OpexgramHideGiftButton">Ocultar botón de regalo en chat</string>
     <string name="OpexgramShowUserId">Mostrar ID de usuario en perfiles</string>
+    <string name="OpexgramGlassOpacity">Opacidad de burbujas cristal</string>
+    <string name="OpexgramGlassBorder">Borde en burbujas cristal</string>
 </resources>

@@ -87,4 +87,31 @@ public final class OpexgramThemeHelper {
         MessagesController.getGlobalMainSettings().edit().putInt("bubbleRadius", dpRadius).apply();
         Theme.applyCommonTheme();
     }
+
+    private static android.graphics.Paint glassBorderPaint;
+    private static final android.graphics.RectF glassRect = new android.graphics.RectF();
+
+    public static float getGlassBubbleAlpha() {
+        int pct = OpexgramConfig.getInt(OpexgramConfig.KEY_GLASS_ALPHA, 72);
+        return Math.max(0.35f, Math.min(0.95f, pct / 100f));
+    }
+
+    public static void drawGlassBubbleBorder(android.graphics.Canvas canvas, int left, int top, int right, int bottom, int radiusDp, float viewAlpha) {
+        if (!OpexgramConfig.getBool(OpexgramConfig.KEY_GLASS_BORDER, true)) {
+            return;
+        }
+        if (glassBorderPaint == null) {
+            glassBorderPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            glassBorderPaint.setStyle(android.graphics.Paint.Style.STROKE);
+        }
+        boolean dark = Theme.isCurrentThemeDark();
+        int baseColor = dark ? 0xFFFFFFFF : 0xFF000000;
+        int alpha = (int) ((dark ? 48 : 28) * viewAlpha);
+        glassBorderPaint.setColor((alpha << 24) | (baseColor & 0x00FFFFFF));
+        glassBorderPaint.setStrokeWidth(org.telegram.messenger.AndroidUtilities.dpf2(1.0f));
+        float r = org.telegram.messenger.AndroidUtilities.dp(radiusDp);
+        float inset = org.telegram.messenger.AndroidUtilities.dpf2(1.5f);
+        glassRect.set(left + inset, top + inset, right - inset, bottom - inset);
+        canvas.drawRoundRect(glassRect, r, r, glassBorderPaint);
+    }
 }

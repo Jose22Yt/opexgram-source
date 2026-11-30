@@ -134,4 +134,6 @@
     <string name="OpexgramHeaderTitleStyle">Main Screen Header Title</string>
     <string name="OpexgramHideGiftButton">Hide Gift Button in Chat</string>
     <string name="OpexgramShowUserId">Show User ID in Profiles</string>
+    <string name="OpexgramGlassOpacity">Glass Bubble Opacity</string>
+    <string name="OpexgramGlassBorder">Glass Bubble Border</string>
 </resources>
